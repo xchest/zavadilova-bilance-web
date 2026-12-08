@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>BD Zavadilova 22 — Vyúčtování AZIM a přehled zakázky (8. 12. 2026)</title>
+<title>BD Zavadilova 22 — Bilance a ekonomika stavby (AZIM ↔ Unlimit DB)</title>
 <style>
 :root{
   --bg:#f6f7f9;--card:#ffffff;--ink:#0f172a;--mut:#475569;--line:#dbe2ea;
@@ -13,7 +13,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 44px}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 44px}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:14px;border-bottom:2.5px solid var(--pri);margin-bottom:16px}
 .kicker{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600}
 h1{font-size:22px;margin:3px 0 4px;line-height:1.25;color:var(--ink)}
@@ -22,10 +22,10 @@ h1{font-size:22px;margin:3px 0 4px;line-height:1.25;color:var(--ink)}
 .badge-strong{border-color:#cbd5e1;color:var(--ink);background:var(--slate-bg);font-weight:600}
 .btn{font:13px/1.2 inherit;padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
 .btn:hover{border-color:var(--pri);color:var(--pri)}
-.hero-summary{background:var(--pri);color:#fff;border-radius:12px;padding:15px 18px;margin-bottom:18px;font-size:15px;line-height:1.5}
-.hero-summary b{color:#fde68a}
+.hero{background:var(--pri);color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:18px;font-size:15px;line-height:1.52}
+.hero b{color:#fde68a}
 .section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:22px 0 10px}
-.section-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:var(--pri);color:#fff;font-size:12.5px;font-weight:700;margin-right:8px}
+.section-num{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:999px;background:var(--pri);color:#fff;font-size:12.5px;font-weight:700;margin-right:8px}
 .section-title{font-size:17px;font-weight:700;margin:0;display:flex;align-items:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin-bottom:14px}
 .card h3{font-size:14.5px;margin:0 0 10px;color:var(--ink)}
@@ -33,16 +33,17 @@ h1{font-size:22px;margin:3px 0 4px;line-height:1.25;color:var(--ink)}
 @media (max-width:860px){.kpis4{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:500px){.kpis4{grid-template-columns:1fr}}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 14px;display:flex;flex-direction:column;justify-content:space-between}
-.kpi-hi{border-color:#93c5fd;background:var(--blu-bg)}
+.kpi-blu{border-color:#93c5fd;background:var(--blu-bg)}
 .kpi-amb{border-color:#fcd34d;background:var(--amb-bg)}
+.kpi-red{border-color:#fca5a5;background:var(--red-bg)}
 .kpi .top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
-.kpi .lbl{font-size:12.5px;color:var(--mut);font-weight:600}
+.kpi .lbl{font-size:12.5px;color:var(--mut);font-weight:700}
 .kpi .val{font-size:21px;font-weight:800;font-family:ui-monospace,Consolas,monospace;margin:6px 0 4px;letter-spacing:-.01em}
 .kpi .sub{font-size:12px;color:var(--mut);line-height:1.35}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:840px){.grid2{grid-template-columns:1fr}}
 .neg{color:var(--bad)}.pos{color:var(--ok)}.blu{color:var(--blu)}.amb{color:var(--amb)}.mut{color:var(--mut)}
-.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;letter-spacing:.01em}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
 .tag-fact{background:var(--ok-bg);color:var(--ok);border:1px solid #bbf7d0}
 .tag-cond{background:var(--blu-bg);color:var(--blu);border:1px solid #bae6fd}
 .tag-check{background:var(--amb-bg);color:var(--amb);border:1px solid #fde68a}
@@ -61,15 +62,20 @@ td{padding:7.5px 9px;border-bottom:1px solid var(--line);vertical-align:top}
 .callout{font-size:12.5px;color:var(--mut);border-left:3.5px solid var(--blu);background:var(--blu-bg);padding:10px 12px;border-radius:0 8px 8px 0;margin-top:11px;line-height:1.45}
 .callout-amb{border-left-color:var(--amb);background:var(--amb-bg)}
 .callout b{color:var(--ink)}
-.big-result{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;border-radius:9px;background:var(--ok-bg);border:1px solid #bbf7d0;margin-bottom:12px}
-.big-result.warn{background:var(--amb-bg);border-color:#fde68a}
-.big-result .br-lbl{font-size:13px;font-weight:700;color:var(--ink)}
-.big-result .br-val{font-size:22px;font-weight:800;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
-.var-box{border:1px solid var(--line);border-radius:11px;padding:14px 16px;background:var(--card)}
-.var-box.muted-box{background:var(--slate-bg)}
-.var-box h3{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-details.deep-dive{margin-top:22px;border:1.5px solid #cbd5e1;border-radius:12px;background:var(--card);overflow:hidden}
-details.deep-dive > summary{list-style:none;cursor:pointer;padding:14px 17px;font-weight:700;font-size:15px;background:var(--slate-bg);display:flex;justify-content:space-between;align-items:center;gap:10px;user-select:none}
+.bar-track{width:100%;height:11px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex}
+.bar-big{height:38px;border-radius:8px;overflow:hidden;display:flex;border:1px solid var(--line);background:var(--bg)}
+.seg{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:11.5px;font-family:ui-monospace,Consolas,monospace;overflow:hidden;padding:0 5px;border-right:1px solid rgba(255,255,255,.25)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin-top:9px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.driver-row{padding:10px 0;border-bottom:1px solid var(--line)}
+.driver-row:last-of-type{border-bottom:none}
+.driver-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.driver-val{font-size:15.5px;font-weight:800;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+.driver-sub{font-size:12px;color:var(--mut);margin-bottom:5px}
+.sum-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:9px;margin-top:10px;background:var(--red-bg);border:1px solid #fecaca;font-weight:700}
+.sum-banner .sv{font-size:18px;font-family:ui-monospace,Consolas,monospace;color:var(--bad);white-space:nowrap}
+details.deep-dive{margin-top:14px;border:1.5px solid #cbd5e1;border-radius:12px;background:var(--card);overflow:hidden}
+details.deep-dive > summary{list-style:none;cursor:pointer;padding:14px 17px;font-weight:700;font-size:14.5px;background:var(--slate-bg);display:flex;justify-content:space-between;align-items:center;gap:10px;user-select:none}
 details.deep-dive > summary::-webkit-details-marker{display:none}
 details.deep-dive > summary::after{content:"Rozbalit ▼";font-size:12.5px;color:var(--blu);font-weight:600}
 details.deep-dive[open] > summary::after{content:"Sbalit ▲"}
@@ -77,11 +83,6 @@ details.deep-dive[open] > summary::after{content:"Sbalit ▲"}
 .sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;padding:12px;background:var(--slate-bg);border:1px solid var(--line);border-radius:9px;margin-bottom:14px;font-size:13px}
 .chk{display:flex;align-items:flex-start;gap:7px;cursor:pointer;user-select:none}
 .chk input{margin-top:3px;width:15px;height:15px;accent-color:var(--pri)}
-.bar-track{width:100%;height:11px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex}
-.bar-big{height:34px;border-radius:8px;overflow:hidden;display:flex;border:1px solid var(--line);background:var(--bg)}
-.seg{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:11px;font-family:ui-monospace,Consolas,monospace;overflow:hidden;padding:0 4px;border-right:1px solid rgba(255,255,255,.25)}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin-top:8px}
-.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
 .subhead{font-size:14.5px;font-weight:700;margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .print-assumptions{display:none;font-size:11.5px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;margin-bottom:12px}
 footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
@@ -89,8 +90,8 @@ footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-si
   .no-print{display:none!important}
   body{background:#fff;color:#000;font-size:11.5px}
   .wrap{max-width:none;padding:0}
-  .hero-summary{background:#1e3a5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .card,.var-box,.kpi{break-inside:avoid}
+  .hero{background:#1e3a5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.kpi{break-inside:avoid}
   .print-assumptions{display:block!important}
 }
 </style>
@@ -100,13 +101,13 @@ footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-si
 
   <header>
     <div>
-      <div class="kicker">BD Zavadilova 1888/22, Praha 6 · Objednávka PO SPMPROC-18862 · AZIM TRADE CZ s.r.o. ↔ Unlimit DB s.r.o.</div>
-      <h1>Vyúčtování AZIM ke dni 8. 12. 2026 a přehled zbývajících prací</h1>
+      <div class="kicker">BD Zavadilova 1888/22, Praha 6 · Objednávka PO SPMPROC-18862 · AZIM TRADE CZ s.r.o. ↔ Unlimit DB s.r.o. (Ing. Jiří Jerman)</div>
+      <h1>Bilance a ekonomika stavby pro Jiřího Jermana</h1>
       <div class="meta-row">
         <span class="badge badge-strong">Stav k 8. 12. 2026</span>
         <span class="badge badge-strong">Všechny částky bez DPH (režim PDP)</span>
         <span class="badge">Hodinová sazba: 380 Kč/h</span>
-        <span class="badge">Bankovní výpisy doloženy do 31. 10. 2026</span>
+        <span class="badge">Přesun materiálu a odpadů ≠ úspora stavby</span>
       </div>
     </div>
     <div class="no-print">
@@ -114,247 +115,142 @@ footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-si
     </div>
   </header>
 
-  <div class="hero-summary">
-    Ke dni 8. 12. 2026 AZIM vyfakturoval práce za <b>979 719,53 Kč</b>. Z bankovních výpisů do 31. 10. 2026 je doloženo přijetí <b>819 184,71 Kč</b> (uhrazené faktury 519 184,71 Kč + nezúčtovaná záloha 300 000,00 Kč). Úhrada říjnové a listopadové faktury za <b>460 534,82 Kč</b> zatím není doložena výpisem z banky — při započtení zálohy by ke dni 8. 12. činil podmíněný doplatek <b>160 534,82 Kč</b> (mimo nevyfakturovaný prosinec).
-  </div>
+  <div class="hero" id="heroText"></div>
+  <div id="printAssumptions" class="print-assumptions"></div>
 
-  <!-- BLOK 1: FAKTA K 8. 12. 2026 -->
+  <!-- BLOK 1: CELKOVA EKONOMIKA STAVBY PRO JIRIHO JERMANA -->
   <div class="section-head">
-    <h2 class="section-title"><span class="section-num">1</span>Co jsme vyfakturovali a kolik máme doloženě zaplaceno</h2>
-    <span class="tag tag-fact">Doloženo · faktury a výpisy KB do 31. 10. 2026</span>
+    <h2 class="section-title"><span class="section-num">1</span>Celková ekonomika stavby: podepsaná smlouva vs. stav po změnách</h2>
+    <span class="tag tag-est">Smlouva (doloženo) + odhad přímých nákupů Unlimitu (4. 11.)</span>
   </div>
 
-  <section class="kpis4">
-    <div class="kpi">
-      <div class="top"><span class="lbl">Vystavené faktury za práce</span><span class="tag tag-fact">Doloženo</span></div>
-      <div class="val">979 720 Kč</div>
-      <div class="sub">5 faktur (08–11/2026): 559 060 Kč položky rozpočtu + 420 660 Kč za 1 107 hodin</div>
-    </div>
-    <div class="kpi">
-      <div class="top"><span class="lbl">Doložené úhrady faktur</span><span class="tag tag-fact">Doloženo</span></div>
-      <div class="val pos">519 185 Kč</div>
-      <div class="sub">FA 20260001, 20260002 a 20260004 (výpisy KB č. 9 a č. 10)</div>
-    </div>
-    <div class="kpi kpi-amb">
-      <div class="top"><span class="lbl">Přijatá záloha (nezúčtována)</span><span class="tag tag-fact">Doloženo</span></div>
-      <div class="val amb">300 000 Kč</div>
-      <div class="sub">Z920260001 / DD 20260003 uhrazena 1. 9. 2026 (KB č. 9), dosud neodečtena</div>
-    </div>
-    <div class="kpi kpi-hi">
-      <div class="top"><span class="lbl">Faktury s neověřenou úhradou</span><span class="tag tag-check">K ověření</span></div>
-      <div class="val blu">460 535 Kč</div>
-      <div class="sub">FA 20260005 (spl. 1. 12.: 225 948 Kč) + FA 20260006 (spl. 31. 12.: 234 587 Kč)</div>
-    </div>
-  </section>
+  <section id="kpiGrid" class="kpis4"></section>
 
   <div class="card">
-    <h3>Přehled všech vystavených dokladů ke dni 8. 12. 2026</h3>
-    <div class="tbl-wrap"><table id="factInvTable"></table></div>
+    <h3>Vizuální srovnání: kde jsou peníze stavby dřív a teď (přesun materiálu a odpadů není odpis)</h3>
+    <div id="trueCompare"></div>
     <div class="callout">
-      <b>Pozor na hranici bankovních dat:</b> Úhrady jsou ověřené výhradně z bankovních výpisů KB do <b>31. 10. 2026</b> (výpis č. 10). Stav „Úhrada neověřena“ u říjnové a listopadové faktury neznamená prokázané neuhrazení — je třeba doložit výpis KB za listopad a prosinec 2026. Listopadová faktura FA 20260006 má navíc splatnost až <b>31. 12. 2026</b>.
+      <b>Hlavní princip celé bilance:</b> Odečtení materiálu a odpadů ze smlouvy AZIM sníží fakturaci AZIMu o <b>1,38 mil. Kč</b>, ale pro ekonomiku celé stavby to <b>není úspora</b> — Jiří Jerman musí stejný materiál a likvidaci odpadů zaplatit přímo dodavatelům. Skutečná změna ceny celé stavby vzniká jen ze 4 položek v Bloku 2 níže.
     </div>
   </div>
 
-  <!-- BLOK 2: VYUCTOVANI PRI UKONCENI -->
+  <!-- BLOK 2: KDE PRESNE VZNIKL ROZDIL PROTI SMLOUVE -->
   <div class="section-head">
-    <h2 class="section-title"><span class="section-num">2</span>Co by zbývalo vypořádat při ukončení AZIM ke dnešku</h2>
-    <span class="tag tag-cond">Podmíněný výpočet · bez dalších korekcí</span>
+    <h2 class="section-title"><span class="section-num">2</span>Kde přesně vznikl rozdíl oproti podepsané smlouvě</h2>
+    <span class="tag tag-cond">Rozklad na 4 jasné položky (bez dvojího placení)</span>
   </div>
 
   <div class="grid2">
     <div class="card">
-      <h3>A. Podmíněný zůstatek z vystavených faktur po zápočtu zálohy</h3>
-      <div class="big-result">
-        <span class="br-lbl">Podmíněný zůstatek k doplacení AZIMu</span>
-        <span class="br-val pos">+160 534,82 Kč</span>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <tbody>
-            <tr><td>Vystavené faktury za práce (08–11/2026, 5 dokladů)</td><td class="num">979 719,53 Kč</td></tr>
-            <tr><td>(−) Doložené úhrady faktur (KB do 31. 10. 2026)</td><td class="num">−519 184,71 Kč</td></tr>
-            <tr class="tot"><td>Faktury s dosud neověřenou úhradou (FA 20260005 + 20260006)</td><td class="num blu">460 534,82 Kč</td></tr>
-            <tr><td>(−) Zápočet celé přijaté zálohy Z920260001 (1. 9. 2026)</td><td class="num amb">−300 000,00 Kč</td></tr>
-            <tr class="hi-ok"><td>PODMÍNĚNÝ ZŮSTATEK (bez prosince a dalších korekcí)</td><td class="num">+160 534,82 Kč</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="callout">
-        <b>Podmínky tohoto čísla:</b> Platí jen tehdy, pokud neproběhly další úhrady po 31. 10. 2026, záloha se započte celá a obě strany neuplatní další korekce (viz Blok 4).<br>
-        • Pokud již byla uhrazena FA 20260005 (225 948,10 Kč) → po zápočtu zálohy vzniká přeplatek k vrácení Unlimitu <b>−65 413,28 Kč</b>.<br>
-        • Pokud již byly uhrazeny obě faktury → vrací se celá nezúčtovaná záloha <b>−300 000,00 Kč</b>.
-      </div>
+      <h3>4 položky, které dělají celý rozdíl proti 3 026 tis. Kč</h3>
+      <div id="deltaDecomp"></div>
     </div>
 
     <div class="card">
-      <h3>B. Rozpracovaný prosinec 1.–4. 12. 2026 (mimo faktury)</h3>
-      <div class="big-result warn">
-        <span class="br-lbl">Prosinec k odsouhlasení (160 hlášených hodin)</span>
-        <span class="br-val amb">60 800,00 Kč</span>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <tbody>
-            <tr><td>Zdroj údaje</td><td class="num">Stavební deník 1.–4. 12. 2026 <span class="tag tag-check">Hlášeno</span></td></tr>
-            <tr><td>Rozsah hlášený ze stavby</td><td class="num">4 pracovníci × 4 dny = <b>160 h</b></td></tr>
-            <tr><td>Základní ocenění (160 h × 380 Kč/h)</td><td class="num"><b>60 800,00 Kč</b></td></tr>
-            <tr><td>Podmíněná varianta s klíčem +15 % (184 h × 380 Kč/h)</td><td class="num mut">69 920,00 Kč (+9 120 Kč)</td></tr>
-            <tr><td>Podmíněný zůstatek z části A + základ prosince (160 h)</td><td class="num blu"><b>+221 334,82 Kč</b></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="callout callout-amb">
-        <b>Co je nutné před fakturací ověřit:</b> Prosincové práce (kapsy a osazování ocelových překladů, vyzdívky Ytong/Porotherm, bourání oken/parapetů, 2 kontejnery) zatím nejsou odsouhlaseny objednatelem. Je nutné oddělit práce nad rámec rozpočtu od postupu v původních položkách rozpočtu (aby nedošlo ke dvojímu započtení) a dohodnout, zda se fakturují čisté fyzické hodiny (160 h), nebo s přirážkovým klíčem ze soupisu č. 5 (+15 %).
-      </div>
+      <h3>Tři pohledy bilance vedle sebe (Kč bez DPH)</h3>
+      <div class="tbl-wrap"><table id="trueTable"></table></div>
+      <div class="callout callout-amb" id="decCallout"></div>
     </div>
   </div>
 
-  <!-- BLOK 3: CO ZBYVA DOKONCIT -->
+  <!-- BLOK 3: UCET ZMEN SMLOUVY AZIM (ODECTY VS HODINY) + BODY K DOHODE -->
   <div class="section-head">
-    <h2 class="section-title"><span class="section-num">3</span>Co zbývá dokončit — dvě rozdílné cesty</h2>
-    <span class="tag tag-est">Modelový odhad · závisí na dohodě o materiálu</span>
+    <h2 class="section-title"><span class="section-num">3</span>Přepočet zakázky AZIM: co se odečetlo vs. co šlo do hodin</h2>
+    <span class="tag tag-fact">Přesná rekapitulace smlouvy PO SPMPROC-18862</span>
   </div>
 
   <div class="grid2">
-    <div class="var-box">
-      <h3>
-        <span>Varianta 1: Zakázku dokončuje AZIM (jen čistá práce)</span>
-        <span class="tag tag-est">Předběžný model</span>
-      </h3>
-      <div class="tbl-wrap">
-        <table>
-          <tbody>
-            <tr><td>Původní podepsaná smlouva (218 položek komplet)</td><td class="num">3 026 061,51 Kč</td></tr>
-            <tr><td>(−) Již vyfakturované položky rozpočtu (72 položek)<sup>1</sup></td><td class="num">−559 059,54 Kč</td></tr>
-            <tr><td>(−) Odpady převzaté Unlimitem (11 položek, cena dle smlouvy)</td><td class="num amb">−247 597,17 Kč</td></tr>
-            <tr><td>(−) Samostatné dodávky materiálu převzaté Unlimitem (10 položek, smlouva)</td><td class="num amb">−195 993,70 Kč</td></tr>
-            <tr><td>(−) Odhad materiálu ve zbývajících 115 stavebních položkách<sup>2</sup></td><td class="num amb">−933 683,98 Kč</td></tr>
-            <tr><td>(−) Odečet duplicit přesunutých do hodin (škrábání 3 pol. + otlučení 5 pol.)</td><td class="num neg">−60 118,83 Kč</td></tr>
-            <tr class="tot"><td>Modelový zbytek čisté práce AZIM k dokončení<sup>3</sup></td><td class="num pos">1 029 608,29 Kč</td></tr>
-            <tr><td>(+) Podmíněný zůstatek z dosavadních faktur po zápočtu zálohy (Blok 2A)</td><td class="num blu">+160 534,82 Kč</td></tr>
-            <tr class="hi-blu"><td>ZBÝVAJÍCÍ DOPLATEK AZIMU DO DOKONČENÍ (bez prosince a dalších hodin)</td><td class="num">1 190 143,11 Kč</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="callout">
-        <b>Vysvětlivky k modelu:</b> <sup>1</sup> Součet 72 položek rozpočtu činí 559 059,54 Kč (0,01 Kč zaokrouhlovací rozdíl oproti fakturám 559 059,53 Kč). <sup>2</sup> Smluvní rozpočet nemá rozpad na materiál a práci; odečet 933 683,98 Kč vychází z tržního odhadu materiálu (4. 11. 2026) s omezením, aby žádná položka neměla zápornou práci. <sup>3</sup> Zahrnuje i 2 zbývající drobné bourací položky schodiště (3 799,80 Kč). Celková modelová fakturace AZIM za celou zakázku (vč. dosud vyfakturovaných 979 719,53 Kč) by činila <b>2 009 327,82 Kč</b>.
-      </div>
+    <div class="card">
+      <h3>Účet zakázky AZIM (odečty materiálu/ploch vs. hodiny)</h3>
+      <div class="tbl-wrap"><table id="azimBridgeTable"></table></div>
+      <div class="callout" id="azimRemNote"></div>
     </div>
 
-    <div class="var-box muted-box">
-      <h3>
-        <span>Varianta 2: AZIM končí a stavbu dokončuje jiný dodavatel</span>
-        <span class="tag tag-check">Cena nezjištěna</span>
-      </h3>
-      <p style="margin:6px 0 12px;color:var(--ink)">
-        Pokud AZIM zakázku nepřevezme k dokončení, <b>vypořádání mezi AZIM a Unlimit DB končí v Bloku 2</b> (doplatek po zápočtu zálohy a vyřešení otevřených bodů z Bloku 4).
-      </p>
+    <div class="card">
+      <h3>5 bodů, které je nutné u stolu upřesnit s Jiřím Jermanem</h3>
       <div class="tbl-wrap">
         <table>
+          <thead><tr><th>#</th><th>Téma k dohodě</th><th class="num">Dopad</th></tr></thead>
           <tbody>
-            <tr><td>Vypořádání dosavadních faktur AZIM (po zápočtu zálohy)</td><td class="num">+160 534,82 Kč</td></tr>
-            <tr><td>Prosinec 1.–4. 12. 2026 (160 h — k odsouhlasení)</td><td class="num amb">60 800,00 Kč</td></tr>
-            <tr><td>Cena dokončení zbývajících prací novým dodavatelem</td><td class="num neg"><b>Nezjištěna</b></td></tr>
-            <tr><td>Přímé nákupy materiálu a odpadů Unlimitu do dokončení</td><td class="num mut"><b>Dle reálných faktur Unlimitu</b></td></tr>
+            <tr>
+              <td><b>1</b></td>
+              <td><b>Způsob odečtu materiálu (115 stavebních položek)</b><br><span class="mut" style="font-size:12px">Rozpočet nemá rozpad práce/materiál. Model 4. 11. neobsahuje dopravu/prořez; u 8 položek je materiál dražší než smlouva (+41 897 Kč, hl. ŽB deska +23 899 Kč) a u desek Cetris (114,5 tis.) zbývá na práci jen 1 166 Kč.</span></td>
+              <td class="num amb">934–976 tis.</td>
+            </tr>
+            <tr>
+              <td><b>2</b></td>
+              <td><b>Kontejnery, ruční nakládka a přesun (524 h)</b><br><span class="mut" style="font-size:12px">Odvoz a skládku (247 597 Kč) platí Unlimit přímo. Ověřit oproti rozpočtu, zda ruční vynášení nebylo v bouracích/odpadových položkách.</span></td>
+              <td class="num neg">+199 120 Kč</td>
+            </tr>
+            <tr>
+              <td><b>3</b></td>
+              <td><b>Škrábání a otlučení stropů (hodiny vs. plocha)</b><br><span class="mut" style="font-size:12px">Proti 121 h v listopadu (45 980 Kč) odečítáme 3 pol. škrábání (−31 796 Kč) a 5 pol. otlučení stropů (−28 323 Kč) → výsledkem je úspora −14 139 Kč. Dále 2 drobné bourací položky schodiště (3 800 Kč) k rozhodnutí.</span></td>
+              <td class="num pos">−60 119 Kč</td>
+            </tr>
+            <tr>
+              <td><b>4</b></td>
+              <td><b>Prosinec 1.–4. 12. 2026 (nevyfakturováno)</b><br><span class="mut" style="font-size:12px">Deník hlásí 160 h (překlady, vyzdívky, okna, 2 kontejnery). Oddělit vícepráce od zbývajících položek zdiva a rozhodnout o klíči +15 % (184 h = 69 920 Kč).</span></td>
+              <td class="num amb">60,8–69,9 tis.</td>
+            </tr>
+            <tr>
+              <td><b>5</b></td>
+              <td><b>Materiál v soupisu č. 5 &amp; reálné faktury Unlimitu</b><br><span class="mut" style="font-size:12px">V již vyfakturovaném soupisu č. 5 (59 tis.) odhaduje model 4. 11. materiál až 19 467 Kč (ověřit dle dodacích listů). U odpadů a nákupů Unlimitu doplnit skutečné faktury místo odhadu.</span></td>
+              <td class="num mut">až 19 467 Kč</td>
+            </tr>
           </tbody>
         </table>
-      </div>
-      <div class="callout callout-amb">
-        <b>Proč zde nepíšeme celkovou cenu dokončení:</b> Modelový zbytek ceny AZIM (1 029 608 Kč) nelze mechanicky vydávat za cenu jiného dodavatele. Pro vyhodnocení této varianty je nutné znát závaznou cenovou nabídku nového zhotovitele na zbývající položky rozpočtu a reálné náklady Unlimitu na nákup materiálu a odpadů.
       </div>
     </div>
   </div>
 
-  <!-- BLOK 4: OTEVRENE BODY K DOHODE -->
+  <!-- BLOK 4: ZBYVAJICI PRACE A MATERIAL PODLE PROFESI A PATER -->
   <div class="section-head">
-    <h2 class="section-title"><span class="section-num">4</span>Co musí obě strany dohodnout u jednacího stolu</h2>
-    <span class="tag tag-check">6 otevřených bodů</span>
+    <h2 class="section-title"><span class="section-num">4</span>Kde leží zbývající práce a materiál: podle profesí a pater</h2>
+    <span class="tag tag-est">115 zbývajících stavebních položek · 7 objektů (SO 01–06, SO 10)</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Zbývající profese: čistá práce AZIM vs. materiál (Unlimit)</h3>
+      <div id="tradeChart"></div>
+      <div class="mut" style="font-size:12px;margin-top:8px">
+        <b>Poznámka:</b> U <i>Hydroizolací a pokládky tepelných izolací</i> (89,9 tis.) jsou samotné pásy ELASTEK a EPS vedeny jako samostatné dodávky materiálu (tabulka v detailu), proto zde jde téměř jen o montáž. U <i>Desek Cetris 26 mm</i> (114,5 tis.) nechává model 4. 11. na montáž jen 1 166 Kč — prověřit před dohodou.
+      </div>
+    </div>
+    <div class="card">
+      <h3>Rozpad celého rozpočtu (3 026 tis. Kč) po 7 objektech</h3>
+      <div id="soChart"></div>
+    </div>
   </div>
 
   <div class="card">
-    <div class="tbl-wrap">
-      <table>
-        <thead>
-          <tr><th>#</th><th>Otevřený bod</th><th class="num">Dotčená částka</th><th>Co je potřeba doložit / rozhodnout</th><th>Stav</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>1</b></td>
-            <td><b>Ověření bankovních úhrad za listopad a prosinec</b></td>
-            <td class="num">460 534,82 Kč</td>
-            <td>Doplnit výpis KB po 31. 10. 2026 k ověření, zda byla uhrazena FA 20260005 (spl. 1. 12.) a FA 20260006 (spl. 31. 12.).</td>
-            <td><span class="tag tag-check">K doložení</span></td>
-          </tr>
-          <tr>
-            <td><b>2</b></td>
-            <td><b>Způsob odečtu materiálu ze 115 stavebních položek</b></td>
-            <td class="num">933 684 – 975 581 Kč</td>
-            <td>Smluvní rozpočet neuvádí samostatně cenu materiálu a práce. Nutno dohodnout jednotnou bázi (tržní nákup vs. dohodnutý rozpad, doprava/prořez) a vyřešit 8 podhodnocených položek (rozdíl 41 897 Kč, hl. ŽB deska 23 899 Kč) a desky Cetris (2 pol. za 114 510 Kč, kde model ponechává na montáž jen 1 166 Kč).</td>
-            <td><span class="tag tag-warn">Klíčová dohoda</span></td>
-          </tr>
-          <tr>
-            <td><b>3</b></td>
-            <td><b>Materiál v již vyfakturovaném soupisu č. 5</b></td>
-            <td class="num">až 19 466,89 Kč</td>
-            <td>V 6 položkách soupisu č. 5 (celkem 59 026,72 Kč) odhaduje model 4. 11. materiál 19 467 Kč. Ověřit dle dodacích listů, kdo materiál dodal — bez doložení se automaticky neodečítá.</td>
-            <td><span class="tag tag-check">K prověření</span></td>
-          </tr>
-          <tr>
-            <td><b>4</b></td>
-            <td><b>Překryv hodinových prací s položkami rozpočtu</b></td>
-            <td class="num">60 119 Kč / 199 120 Kč</td>
-            <td>Potvrdit odečet škrábání (3 pol., 31 796 Kč) a otlučení stropů (5 pol., 28 323 Kč) proti 121 h v listopadu (45 980 Kč); prověřit vazbu 524 h logistiky/kontejnerů (199 120 Kč) na odpadové položky a rozhodnout o 2 zbývajících bouracích položkách schodiště (3 800 Kč).</td>
-            <td><span class="tag tag-check">K odsouhlasení</span></td>
-          </tr>
-          <tr>
-            <td><b>5</b></td>
-            <td><b>Rozpracovaný prosinec 1.–4. 12. 2026</b></td>
-            <td class="num">60 800 – 69 920 Kč</td>
-            <td>Odsouhlasit stavební deník (160 h), oddělit vícepráce nad rámec rozpočtu od postupu v původních položkách (překlady, vyzdívky) a potvrdit, zda se účtují fyzické hodiny (160 h) nebo s klíčem +15 % (184 h).</td>
-            <td><span class="tag tag-check">K odsouhlasení</span></td>
-          </tr>
-          <tr>
-            <td><b>6</b></td>
-            <td><b>Skutečné náklady Unlimitu na materiál a odpady</b></td>
-            <td class="num mut">dle faktur Unlimitu</td>
-            <td>Pro srovnání celkové ceny stavby chybí reálné nákupní faktury Unlimitu za odpady a materiál. Čísla v rozbalovacím detailu níže jsou pouze orientační model ze 4. 11. 2026.</td>
-            <td><span class="tag tag-est">Model / chybí doklad</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <h3>Přehled po 7 stavebních objektech (SO 01–06, SO 10 · Kč bez DPH)</h3>
+    <div class="tbl-wrap"><table id="soTable"></table></div>
   </div>
 
-  <!-- ROZBALOVACI PODROBNOSTI, SIMULATOR A DATA -->
-  <details class="deep-dive" id="deepDive">
-    <summary>Podrobnosti, grafy, položky a interaktivní simulátor (pro hloubkovou kontrolu)</summary>
+  <!-- ROZBALOVACI 1: SIMULATOR, HODINY, MATERIALY A KRIZOVA KONTROLA -->
+  <details class="deep-dive" id="deepSim">
+    <summary>Simulátor scénářů a podrobné podklady (měsíční hodiny, 10 samostatných materiálů, 8 podhodnocených položek, křížová kontrola)</summary>
     <div class="deep-body">
 
-      <div id="printAssumptions" class="print-assumptions"></div>
-
       <div class="subhead" style="margin-top:0">
-        <span>A. Interaktivní simulátor předpokladů (ovlivňuje tabulky níže, nikoli doložená fakta v Bloku 1)</span>
-        <span class="tag tag-est">Simulace</span>
+        <span>A. Interaktivní nastavení předpokladů (přepočítává živě celou bilanci výše)</span>
+        <span class="tag tag-cond">Živý model</span>
       </div>
-
       <div class="sim-grid no-print">
         <label class="chk"><input id="chkOtluc" type="checkbox" checked><span>Odečíst otlučení stropů (5 položek, −28 323 Kč)</span></label>
         <label class="chk"><input id="chkCap" type="checkbox" checked><span>Omezit odečet materiálu cenou položky (práce ≥ 0 Kč)</span></label>
         <label class="chk"><input id="chkRemBour" type="checkbox"><span>Odečíst i 2 zbývající bourací položky schodiště (−3 800 Kč)</span></label>
-        <label class="chk"><input id="chkDec" type="checkbox"><span>Zahrnout prosinec 1.–4. 12. jako vícepráce mimo rozpočet</span></label>
+        <label class="chk"><input id="chkDec" type="checkbox"><span>Zahrnout prosinec 1.–4. 12. jako práce navíc mimo rozpočet</span></label>
         <label class="chk"><input id="chkDec15" type="checkbox"><span>U prosince použít fakturační klíč +15 % (184 h = 69 920 Kč)</span></label>
-        <label class="chk"><input id="chkFa5Sim" type="checkbox"><span>Simulovat úhradu FA 20260005 (225 948 Kč — neověřeno KB)</span></label>
-        <label class="chk"><input id="chkFa6Sim" type="checkbox"><span>Simulovat úhradu FA 20260006 (234 587 Kč — neověřeno KB)</span></label>
         <div style="display:flex;flex-direction:column;gap:4px">
           <div style="display:flex;justify-content:space-between">
-            <span class="mut">Další hodiny mimo původní rozpočet:</span>
+            <span class="mut">Další budoucí hodiny mimo rozpočet:</span>
             <strong id="futHzsLbl" style="font-family:ui-monospace,Consolas,monospace">0 h</strong>
           </div>
           <input id="futHzs" type="range" min="0" max="400" step="10" value="0" style="width:100%;accent-color:var(--pri)">
         </div>
       </div>
-
-      <div class="tbl-wrap"><table id="simSummaryTable"></table></div>
 
       <div class="subhead">
         <span>B. Měsíční vývoj vyfakturovaných prací (08–11/2026) a rozdělení 1 107 hodin</span>
@@ -362,9 +258,8 @@ footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-si
       </div>
       <div class="grid2">
         <div class="card" style="margin-bottom:0">
-          <h3>Vyfakturované položky rozpočtu vs. hodinová práce (08–11/2026)</h3>
+          <h3>Položky rozpočtu vs. hodinová práce po měsících (08–11/2026)</h3>
           <div id="monthlyChart" class="tbl-wrap"></div>
-          <div class="mut" style="font-size:11.5px;margin-top:6px">Graf zobrazuje pouze 4 vyfakturované měsíce (08–11/2026). Rozpracovaný prosinec (4 dny / 160 h) není měsíční trend a je veden odděleně v Bloku 2B.</div>
         </div>
         <div class="card" style="margin-bottom:0">
           <h3>Rozdělení 1 107 vyfakturovaných hodin podle druhu prací</h3>
@@ -380,75 +275,60 @@ footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-si
       <div class="tbl-wrap"><table id="crossTable"></table></div>
 
       <div class="subhead">
-        <span>D. Orientační model celkové ceny původního rozsahu (AZIM + odhad přímých výdajů Unlimitu)</span>
-        <span class="tag tag-est">Odhad · model 4. 11. 2026 (nejsou to doložené náklady)</span>
-      </div>
-      <div class="callout callout-amb" style="margin-top:0;margin-bottom:12px">
-        <b>Metodické upozornění:</b> Níže uvedený součet kombinuje modelovou fakturaci AZIM, smluvní cenu odpadů (247 597 Kč) a tržní odhad nákupu materiálu bez dopravy a prořezu ze 4. 11. 2026. Slouží pouze pro hrubou orientaci, že odečet materiálu a odpadů od AZIM není čistá úspora, ale přesun výdajů na Unlimit DB. Nejedná se o doložený skutečný náklad stavby.
-      </div>
-      <div id="trueCompare"></div>
-      <div class="grid2" style="margin-top:12px">
-        <div class="card" style="margin-bottom:0">
-          <h3>Rozklad modelového rozdílu proti podepsané smlouvě</h3>
-          <div id="deltaDecomp"></div>
-        </div>
-        <div class="card" style="margin-bottom:0">
-          <h3>Srovnání tří vrstev modelu (Kč bez DPH)</h3>
-          <div class="tbl-wrap"><table id="trueTable"></table></div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:12px">
-        <h3>10 samostatných dodávek materiálu: smlouva vs. tržní odhad (4. 11. 2026)</h3>
-        <div class="tbl-wrap"><table id="dmatTable"></table></div>
+        <span>D. Detail materiálu: 10 samostatných dodávek (úspora) vs. 8 podhodnocených položek (doplatek)</span>
+        <span class="tag tag-est">Odhad trhu 4. 11. 2026</span>
       </div>
       <div class="card">
-        <h3>8 stavebních položek, kde odhad materiálu přesahuje smluvní cenu</h3>
+        <h3>10 samostatných dodávek materiálu: smlouva vs. přímý nákup Unlimitu (−47 632 Kč)</h3>
+        <div class="tbl-wrap"><table id="dmatTable"></table></div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <h3>8 stavebních položek, kde odhad materiálu převyšuje smluvní cenu (+41 897 Kč)</h3>
         <div class="tbl-wrap"><table id="overrunTable"></table></div>
       </div>
-
-      <div class="subhead">
-        <span>E. Zbývajících 115 stavebních položek podle profesí a 7 stavebních objektů (SO 01–06, SO 10)</span>
-        <span class="tag tag-est">Smluvní rozpočet + model materiálu</span>
-      </div>
-      <div class="grid2">
-        <div class="card" style="margin-bottom:0">
-          <h3>Podle profesí: odhad zbývající práce vs. materiálu</h3>
-          <div id="tradeChart"></div>
-          <div class="mut" style="font-size:11.5px;margin-top:8px">
-            <b>Poznámky k profesím:</b> (1) U <i>Hydroizolací a tepelných izolací</i> (89,9 tis. Kč) jsou pásy ELASTEK a EPS oceněny jako samostatné dodávky materiálu (tabulka výše), proto položky obsahují téměř jen montáž. (2) U <i>Podkladních desek Cetris 26 mm</i> (2 pol., 114,5 tis. Kč) ponechává model 4. 11. na práci pouze 1 166 Kč — položku je nutné před dohodou prověřit.
-          </div>
-        </div>
-        <div class="card" style="margin-bottom:0">
-          <h3>Rozpad smluvního rozpočtu po 7 stavebních objektech (SO 01–06, SO 10)</h3>
-          <div id="soChart"></div>
-        </div>
-      </div>
-      <div class="tbl-wrap" style="margin-top:12px"><table id="soTable"></table></div>
 
     </div>
   </details>
 
+  <!-- ROZBALOVACI 2: DOPLNKOVY PREHLED FAKTUR, UHRAD A ZALOHY -->
+  <details class="deep-dive" id="deepCash">
+    <summary>Doplňkový přehled: dosavadní faktury k 8. 12. 2026, bankovní úhrady a záloha 300 000 Kč</summary>
+    <div class="deep-body">
+      <div class="tbl-wrap"><table id="factInvTable"></table></div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="card" style="margin-bottom:0">
+          <h3>Průběžné vyúčtování při ukončení ke dnešku (vč. zálohy)</h3>
+          <div class="tbl-wrap"><table id="settleNowTable"></table></div>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <h3>Zbývající doplatek AZIMu při dokončení celé zakázky</h3>
+          <div class="tbl-wrap"><table id="settleFullTable"></table></div>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:12px">
+        <b>Hranice bankovních dat:</b> Úhrady jsou ověřené výhradně z bankovních výpisů KB do <b>31. 10. 2026</b> (přijato 519 184,71 Kč za FA 1, 2, 4 + nezúčtovaná záloha 300 000,00 Kč = 819 184,71 Kč). Úhrada FA 20260005 (225 948,10 Kč, spl. 1. 12.) a FA 20260006 (234 586,72 Kč, spl. 31. 12.) zatím není doložena výpisem KB. Pokud stavbu dokončuje jiný dodavatel, jeho cena není zjištěna.
+      </div>
+    </div>
+  </details>
+
   <footer>
-    <span>Zdroje: Smlouva PO SPMPROC-18862 (218 položek) · Faktury AZIM 08–11/2026 · Bankovní výpisy KB č. 9–10 (do 31. 10. 2026) · Stavební deník 1.–4. 12. 2026 · Tržní odhad materiálu 4. 11. 2026.</span>
-    <span>Všechny částky v Kč bez DPH · v2 (8. 12. 2026)</span>
+    <span>Zdroje: Smlouva PO SPMPROC-18862 (218 položek) · Faktury AZIM 08–11/2026 (1 107 h + 72 pol.) · Stavební deník 1.–4. 12. 2026 (160 h) · Odhad materiálu 4. 11. 2026 · Výpisy KB do 31. 10. 2026.</span>
+    <span>Všechny částky v Kč bez DPH · v3 (8. 12. 2026)</span>
   </footer>
 
 </div>
 
 <script>
-// Vsechny penezni zakladni hodnoty ulozeny presne; vypocty zaokrouhlujeme po halerich.
 const DATA = {
   contract: 3026061.51,
   doneVVInvoiced: 559059.53,
-  doneVVItems: 559059.54, // soucet 72 polozek rozpoctu (0,01 Kc zaokrouhleni proti fakturam)
+  doneVVItems: 559059.54, // 0,01 Kc zaokrouhleni mezi souctem 72 polozek a 4 fakturami
   odpad: 247597.17,
   dmatBB: 195993.70,
   dmatMarket: 148361.44,
   dupSkrab: 31795.83,
   dupOtluc: 28323.00,
   remBourSO06: 3799.80,
-  soupis5MatNote: 19466.89,
   workMatCapped: 933683.98,
   workMatRaw: 975580.85,
   hzsRate: 380,
@@ -456,12 +336,12 @@ const DATA = {
   decHod15: 184,
   zaloha: 300000.00,
   invoices: [
-    { cislo: "Z920260001 / DD 20260003", typ: "Záloha (nezúčtována)", duzp: "01. 09. 2026", splat: "03. 09. 2026", castka: 300000.00, status: "verified_advance", note: "Uhrazeno 1. 9. 2026 (výpis KB č. 9)" },
-    { cislo: "FA 20260001", typ: "Hodinová práce · 150 h (odpojení objektu)", duzp: "14. 08. 2026", splat: "13. 09. 2026", castka: 57000.00, status: "verified_paid", note: "Uhrazeno 10. 9. 2026 (výpis KB č. 9)" },
-    { cislo: "FA 20260002", typ: "Soupis 2 · 38 položek + 60 h", duzp: "31. 08. 2026", splat: "30. 09. 2026", castka: 251319.39, status: "verified_paid", note: "Uhrazeno 24. 9. 2026 (výpis KB č. 9)" },
-    { cislo: "FA 20260004", typ: "Soupis 3 · 20 položek + 150 h", duzp: "30. 09. 2026", splat: "30. 10. 2026", castka: 210865.32, status: "verified_paid", note: "Uhrazeno 27. 10. 2026 (výpis KB č. 10)" },
-    { cislo: "FA 20260005", typ: "Soupis 4 · 8 položek + 285 h", duzp: "01. 11. 2026", splat: "01. 12. 2026", castka: 225948.10, status: "unverified_overdue", note: "Odesláno 23. 11. · po splatnosti, chybí výpis KB", key: "fa5" },
-    { cislo: "FA 20260006", typ: "Soupis 5 · 6 položek + 462 h", duzp: "30. 11. 2026", splat: "31. 12. 2026", castka: 234586.72, status: "unverified_open", note: "Odesláno 1. 12. · splatnost 31. 12., chybí výpis KB", key: "fa6" }
+    { cislo: "Z920260001 / DD 20260003", typ: "Záloha (nezúčtována)", duzp: "01. 09. 2026", splat: "03. 09. 2026", castka: 300000.00, status: "verified_advance", note: "Uhrazeno 1. 9. 2026 (KB č. 9)" },
+    { cislo: "FA 20260001", typ: "Hodinová práce · 150 h (odpojení objektu)", duzp: "14. 08. 2026", splat: "13. 09. 2026", castka: 57000.00, status: "verified_paid", note: "Uhrazeno 10. 9. 2026 (KB č. 9)" },
+    { cislo: "FA 20260002", typ: "Soupis 2 · 38 položek + 60 h", duzp: "31. 08. 2026", splat: "30. 09. 2026", castka: 251319.39, status: "verified_paid", note: "Uhrazeno 24. 9. 2026 (KB č. 9)" },
+    { cislo: "FA 20260004", typ: "Soupis 3 · 20 položek + 150 h", duzp: "30. 09. 2026", splat: "30. 10. 2026", castka: 210865.32, status: "verified_paid", note: "Uhrazeno 27. 10. 2026 (KB č. 10)" },
+    { cislo: "FA 20260005", typ: "Soupis 4 · 8 položek + 285 h", duzp: "01. 11. 2026", splat: "01. 12. 2026", castka: 225948.10, status: "unverified_overdue", note: "Odesláno 23. 11. · úhrada neověřena (chybí KB)" },
+    { cislo: "FA 20260006", typ: "Soupis 5 · 6 položek + 462 h", duzp: "30. 11. 2026", splat: "31. 12. 2026", castka: 234586.72, status: "unverified_open", note: "Odesláno 1. 12. · splatnost 31. 12. (chybí KB)" }
   ],
   months: [
     { obdobi: "08/2026", doklady: "FA 20260001 + 20260002", vv_pc: 38, vv_kc: 228519.39, hzs_hod: 210, hzs_kc: 79800.00 },
@@ -470,11 +350,11 @@ const DATA = {
     { obdobi: "11/2026", doklady: "FA 20260006 (Soupis 5)", vv_pc: 6, vv_kc: 59026.72, hzs_hod: 462, hzs_kc: 175560.00 }
   ],
   hzsBuckets: [
-    { id: "kont", skupina: "Kontejnery, ruční přesun hmot, úklid (08–11)", typ: "Logistika / odpady — k ověření vazby na VV", hod: 524, color: "var(--blu)" },
+    { id: "kont", skupina: "Kontejnery, ruční přesun hmot, úklid (08–11)", typ: "Logistika / odpady — k ověření vazby na rozpočet", hod: 524, color: "var(--blu)" },
     { id: "bour", skupina: "Doplňkové bourání (115 h) + drážky/TZB (57 h)", typ: "Práce mimo rozpočet", hod: 172, color: "var(--pri)" },
     { id: "odpoj", skupina: "Odpojení objektu (FA 20260001: 150 h) + přípravné hodiny (S2: 10 h)", typ: "Práce mimo rozpočet", hod: 160, color: "var(--pri)" },
     { id: "spodni", skupina: "Spodní stavba mimo rozpočet: XPS (59 h) + drenáž/zásyp (71 h)", typ: "Práce mimo rozpočet", hod: 130, color: "var(--pri)" },
-    { id: "skrab", skupina: "Škrábání vápna/nátěrů a omítky (11/2026)", typ: "Náhrada položek v ploše", hod: 121, color: "var(--bad)" }
+    { id: "skrab", skupina: "Škrábání vápna/nátěrů a omítky (11/2026)", typ: "Náhrada plochy rozpočtu", hod: 121, color: "var(--bad)" }
   ],
   dmatItems: [
     { pc: 27, so: "SO 01", popis: "ELASTEK 50 SPECIAL MINERAL (185,1 m²)", bb: 55524.42, trh: 39977.58 },
@@ -525,29 +405,27 @@ const fmtKc = (v, sign = false) => (v < 0 ? "−" : (sign && v > 0 ? "+" : "")) 
 const fmtKc2 = (v, sign = false) => (v < 0 ? "−" : (sign && v > 0 ? "+" : "")) + Math.abs(v).toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00a0Kč";
 const fmtTis = (v, sign = false) => (v < 0 ? "−" : (sign && v > 0 ? "+" : "")) + Math.abs(Math.round(v / 1000)).toLocaleString("cs-CZ");
 
-// Odvozene konstanty z jedineho registru DATA (zadne rucni zdvojeni!)
 const hzsBilledHod = DATA.hzsBuckets.reduce((a, b) => a + b.hod, 0); // 1107
 const hzsBilledKc = r2(hzsBilledHod * DATA.hzsRate); // 420660.00
 const billedWork = r2(DATA.doneVVInvoiced + hzsBilledKc); // 979719.53
 const verifiedPaidInv = r2(DATA.invoices.filter(i => i.status === "verified_paid").reduce((a, i) => a + i.castka, 0)); // 519184.71
-const unverifiedInv = r2(DATA.invoices.filter(i => i.status.startsWith("unverified")).reduce((a, i) => a + i.castka, 0)); // 460534.82
+const verifiedPaidTotal = r2(verifiedPaidInv + DATA.zaloha); // 819184.71
 
-// Blok 1: Fakticka tabulka dokladu (nemeni se simulatorem!)
+// Staticke podklady (pocitane z dat)
 document.getElementById("factInvTable").innerHTML = `
-  <thead><tr><th>Doklad</th><th>Obsah</th><th class="num">DUZP</th><th class="num">Splatnost</th><th class="num">Částka bez DPH</th><th>Stav dle bankovních výpisů</th></tr></thead>
+  <thead><tr><th>Doklad</th><th>Obsah</th><th class="num">DUZP</th><th class="num">Splatnost</th><th class="num">Částka bez DPH</th><th>Stav dle KB do 31. 10.</th></tr></thead>
   <tbody>
     ${DATA.invoices.map(i => {
       const tag = i.status === "verified_advance" ? `<span class="tag tag-check">Záloha · nezúčtována</span>`
-        : i.status === "verified_paid" ? `<span class="tag tag-fact">Doloženo uhrazeno</span>`
-        : i.status === "unverified_overdue" ? `<span class="tag tag-warn">Úhrada neověřena · po spl.</span>`
-        : `<span class="tag tag-cond">Úhrada neověřena · ve spl.</span>`;
+        : i.status === "verified_paid" ? `<span class="tag tag-fact">Uhrazeno</span>`
+        : i.status === "unverified_overdue" ? `<span class="tag tag-warn">Neověřeno · po spl.</span>`
+        : `<span class="tag tag-cond">Neověřeno · ve spl.</span>`;
       return `<tr><td><b>${i.cislo}</b></td><td>${i.typ}</td><td class="num">${i.duzp}</td><td class="num">${i.splat}</td><td class="num"><b>${fmtKc2(i.castka)}</b></td><td>${tag} <span class="mut" style="font-size:12px">${i.note}</span></td></tr>`;
     }).join("")}
-    <tr class="tot"><td colspan="4">Celkem vyfakturované práce (5 faktur, 08–11/2026) — bez zálohy</td><td class="num">${fmtKc2(billedWork)}</td><td>Položky rozpočtu ${fmtKc2(DATA.doneVVInvoiced)} + 1 107 h (${fmtKc2(hzsBilledKc)})</td></tr>
-    <tr class="hi-blu"><td colspan="4">Celkem doloženě přijato na účet AZIM (KB do 31. 10. 2026)</td><td class="num">${fmtKc2(verifiedPaidInv + DATA.zaloha)}</td><td>Uhrazené faktury ${fmtKc2(verifiedPaidInv)} + záloha ${fmtKc2(DATA.zaloha)}</td></tr>
+    <tr class="tot"><td colspan="4">Celkem vyfakturované práce (5 faktur, 08–11/2026) — bez zálohy</td><td class="num">${fmtKc2(billedWork)}</td><td>Položky ${fmtKc2(DATA.doneVVInvoiced)} + 1 107 h (${fmtKc2(hzsBilledKc)})</td></tr>
+    <tr class="hi-blu"><td colspan="4">Celkem doloženě přijato na účet AZIM (KB do 31. 10. 2026)</td><td class="num">${fmtKc2(verifiedPaidTotal)}</td><td>Faktury ${fmtKc2(verifiedPaidInv)} + záloha ${fmtKc2(DATA.zaloha)}</td></tr>
   </tbody>`;
 
-// Staticke tabulky v detailu (soucty pocitany z dat!)
 const dmatSumBB = r2(DATA.dmatItems.reduce((a, d) => a + d.bb, 0));
 const dmatSumTrh = r2(DATA.dmatItems.reduce((a, d) => a + d.trh, 0));
 document.getElementById("dmatTable").innerHTML = `
@@ -572,7 +450,7 @@ document.getElementById("overrunTable").innerHTML = `
     <tr class="tot"><td colspan="2">CELKEM 8 položek</td><td class="num">${fmtKc2(ovSumBB)}</td><td class="num">${fmtKc2(ovSumMat)}</td><td class="num neg">${fmtKc2(r2(ovSumMat - ovSumBB),true)}</td></tr>
   </tbody>`;
 
-// Mesicni graf a tabulka (striktne 4 vyfakturovane mesice 08-11/2026)
+// Mesicni graf (striktne 4 vyfakturovane mesice 08-11/2026)
 (function renderMonthlyFacts() {
   const mList = DATA.months.map(m => ({ ...m, celkem: r2(m.vv_kc + m.hzs_kc) }));
   const mW=500, mH=230, mpL=48, mpR=34, mpT=22, mpB=42, mpW=mW-mpL-mpR, mpH=mH-mpT-mpB, mMax=350000;
@@ -626,14 +504,13 @@ function getState() {
   const incRemBour = document.getElementById("chkRemBour").checked;
   const incDec = document.getElementById("chkDec").checked;
   const dec15 = document.getElementById("chkDec15").checked;
-  const fa5Sim = document.getElementById("chkFa5Sim").checked;
-  const fa6Sim = document.getElementById("chkFa6Sim").checked;
   const futHod = parseInt(document.getElementById("futHzs").value, 10) || 0;
   const futKc = r2(futHod * DATA.hzsRate);
 
   document.getElementById("chkDec15").disabled = !incDec;
 
   const matSPDed = useCap ? DATA.workMatCapped : DATA.workMatRaw;
+  const shiftFromAzim = r2(DATA.odpad + DATA.dmatBB + matSPDed);
   const dupTotal = r2(DATA.dupSkrab + (incOtluc ? DATA.dupOtluc : 0) + (incRemBour ? DATA.remBourSO06 : 0));
   const decHod = incDec ? (dec15 ? DATA.decHod15 : DATA.decHodBase) : 0;
   const decKc = r2(decHod * DATA.hzsRate);
@@ -641,24 +518,15 @@ function getState() {
   const hzsTotalHod = hzsBilledHod + decHod + futHod;
   const hzsTotalKc = r2(hzsBilledKc + decKc + futKc);
 
-  // Model fakturace AZIM pri dokonceni
-  const azimRemLabor = r2(DATA.contract - DATA.doneVVItems - DATA.odpad - DATA.dmatBB - matSPDed - dupTotal + futKc);
+  const azimRemLabor = r2(DATA.contract - DATA.doneVVItems - shiftFromAzim - dupTotal + futKc);
   const azimTotal = r2(billedWork + decKc + azimRemLabor);
   const azimDelta = r2(azimTotal - DATA.contract);
 
-  // Cash-flow simulace ke dnesku
-  const simPaidInv = r2(verifiedPaidInv + (fa5Sim ? 225948.10 : 0) + (fa6Sim ? 234586.72 : 0));
-  const simPaidTotal = r2(simPaidInv + DATA.zaloha);
-  const settleNow = r2((billedWork + decKc) - simPaidTotal);
-  const cashLeftFull = r2(azimRemLabor + settleNow);
-
-  // Model celkove ceny puvodniho rozsahu (AZIM + odhad primych vydaju Unlimitu)
   const unlimitMat = r2(DATA.dmatMarket + DATA.workMatRaw);
   const unlimitDirect = r2(unlimitMat + DATA.odpad);
-  const modelTotal = r2(azimTotal + unlimitDirect);
-  const modelDelta = r2(modelTotal - DATA.contract);
+  const projectTotal = r2(azimTotal + unlimitDirect);
+  const projectDelta = r2(projectTotal - DATA.contract);
 
-  // Rozklad delty z dynamickych skupin hzsBuckets (zadne natvrdo opsane cislo!)
   const bucketKc = id => r2(DATA.hzsBuckets.find(b => b.id === id).hod * DATA.hzsRate);
   const hzsKont = bucketKc("kont");
   const hzsSkrab = bucketKc("skrab");
@@ -667,109 +535,142 @@ function getState() {
   const matPriceDiff = r2(unlimitMat - (DATA.dmatBB + matSPDed));
   const swapSkrab = r2(hzsSkrab - dupTotal);
 
+  const settleNow = r2((billedWork + decKc) - verifiedPaidTotal);
+  const cashLeftFull = r2(azimRemLabor + settleNow);
+
   return {
-    incOtluc, useCap, incRemBour, incDec, dec15, fa5Sim, fa6Sim, futHod, futKc,
-    matSPDed, dupTotal, decHod, decKc, hzsTotalHod, hzsTotalKc,
-    azimRemLabor, azimTotal, azimDelta, simPaidInv, simPaidTotal, settleNow, cashLeftFull,
-    unlimitMat, unlimitDirect, modelTotal, modelDelta,
-    hzsKont, hzsSkrab, hzsMimoVV, hzsMimoVVHod, matPriceDiff, swapSkrab
+    incOtluc, useCap, incRemBour, incDec, dec15, futHod, futKc,
+    matSPDed, shiftFromAzim, dupTotal, decHod, decKc, hzsTotalHod, hzsTotalKc,
+    azimRemLabor, azimTotal, azimDelta, unlimitMat, unlimitDirect, projectTotal, projectDelta,
+    hzsKont, hzsSkrab, hzsMimoVV, hzsMimoVVHod, matPriceDiff, swapSkrab,
+    settleNow, cashLeftFull
   };
 }
 
 function render(st) {
   document.getElementById("futHzsLbl").textContent = `${st.futHod} h (${fmtKc(st.futKc, true)})`;
 
-  // Aktivni predpoklady pro tisk
+  // Hero summary
+  document.getElementById("heroText").innerHTML =
+    `Podepsaná smlouva byla na <b>${fmtKc(DATA.contract)}</b> (práce + materiál + odpady v jednom balíku). ` +
+    `Po převzetí materiálu a odpadů Jiřím Jermanem klesá celková zakázka AZIMu o <b>${fmtKc(st.azimDelta)}</b> na <b>${fmtKc(st.azimTotal)}</b>, ` +
+    `ale Jirka stejný materiál a odpady zaplatí napřímo jinde (orientačně <b>${fmtKc(st.unlimitDirect)}</b> — přesun, ne úspora). ` +
+    `Celá stavba tak pro Jiřího Jermana vychází celkem na <b>${fmtKc(st.projectTotal)}</b> (` +
+    `<b>${fmtKc(st.projectDelta, true)} / ${(st.projectDelta/DATA.contract*100).toFixed(1)} %</b> proti smlouvě) — ` +
+    `rozdíl dělají hodinové práce mimo rozpočet a logistika; přesun škrábání do hodin i přímý nákup materiálu naopak mírně šetří.`;
+
+  // Print assumptions
   document.getElementById("printAssumptions").innerHTML =
-    `<b>Aktivní nastavení simulátoru při tisku:</b> Otlučení stropů 5 pol.: <b>${st.incOtluc?"odečteno (−28 323 Kč)":"ponecháno"}</b> · ` +
+    `<b>Aktivní nastavení modelu při tisku:</b> Otlučení stropů 5 pol.: <b>${st.incOtluc?"odečteno (−28 323 Kč)":"ponecháno"}</b> · ` +
     `Odečet materiálu: <b>${st.useCap?"s omezením práce ≥ 0 Kč (933 684 Kč)":"bez omezení (975 581 Kč)"}</b> · ` +
-    `2 bourací pol. schodiště: <b>${st.incRemBour?"odečteny (−3 800 Kč)":"ponechány"}</b> · ` +
-    `Prosinec: <b>${st.incDec?(st.decHod+" h = "+fmtKc(st.decKc)):"nezapočten"}</b> · ` +
-    `Simulace úhrad po 31. 10.: <b>${(st.fa5Sim||st.fa6Sim)?[st.fa5Sim?"FA 20260005":null,st.fa6Sim?"FA 20260006":null].filter(Boolean).join(" + "):"žádná (jen doložené KB do 31. 10.)"}</b> · ` +
+    `2 bourací pol. SO 06: <b>${st.incRemBour?"odečteny (−3 800 Kč)":"ponechány"}</b> · ` +
+    `Prosinec 1.–4. 12.: <b>${st.incDec?(st.decHod+" h = "+fmtKc(st.decKc)):"mimo součet (k odsouhlasení)"}</b> · ` +
     `Budoucí hodiny mimo rozpočet: <b>${st.futHod} h</b>.`;
 
-  // A. Souhrnna tabulka simulatoru
-  document.getElementById("simSummaryTable").innerHTML = `
-    <thead><tr><th>Výstup simulátoru (Kč bez DPH)</th><th class="num">Výsledek</th><th>Poznámka / předpoklad</th></tr></thead>
-    <tbody>
-      <tr><td>Podmíněný zůstatek při ukončení ke dnešku (po zápočtu zálohy 300 tis.)</td><td class="num ${st.settleNow>=0?'pos':'neg'}"><b>${fmtKc2(st.settleNow,true)}</b></td><td>${st.settleNow>=0?"Doplatek Unlimitu AZIMu":"Přeplatek k vrácení Unlimitu"}${(st.fa5Sim||st.fa6Sim)?" · obsahuje neověřenou simulaci úhrady!":""}</td></tr>
-      <tr><td>Modelový zbytek čisté práce AZIM k dokončení</td><td class="num"><b>${fmtKc2(st.azimRemLabor)}</b></td><td>Včetně ${st.futHod} h budoucích hodin mimo rozpočet</td></tr>
-      <tr class="hi-blu"><td>Zbývající cash-flow doplatek AZIMu do dokončení (= zbytek práce + zůstatek ke dnešku)</td><td class="num">${fmtKc2(st.cashLeftFull)}</td><td>Most: ${fmtKc2(st.azimRemLabor)} + (${fmtKc2(st.settleNow,true)})</td></tr>
-      <tr><td>Celková modelová fakturace AZIM za celou zakázku</td><td class="num">${fmtKc2(st.azimTotal)}</td><td>${fmtKc2(st.azimDelta,true)} proti původní smlouvě 3 026 061,51 Kč</td></tr>
-    </tbody>`;
-
-  // C. Reaktivni krizova kontrola
-  const crossRows = [
-    { oblast: "Škrábání malby a nátěrů", hzs: "11/2026: 121 h = 45 980 Kč", vv: "1.–2. NP hotovo v S4; zbývají 3 pol. (3.–4. NP, schodiště; 908 m²) = 31 796 Kč", dopad: "V modelu odečteno (−31 795,83 Kč) — v ploše se neúčtuje", tag: `<span class="tag tag-cond">Odečteno v modelu</span>` },
-    { oblast: "Otlučení omítek stropů", hzs: "Možný překryv s listopadovými hodinami omítek a bourání", vv: "5 položek (SO 01–04, 06; 472 m²) = 28 323 Kč", dopad: st.incOtluc ? "V modelu odečteno (−28 323,00 Kč) → součet odečtů 60 119 Kč" : "V modelu ponecháno (neodečteno) — k prověření rozsahu", tag: st.incOtluc ? `<span class="tag tag-cond">Odečteno v modelu</span>` : `<span class="tag tag-check">Ponecháno · k ověření</span>` },
-    { oblast: "Kontejnery, ruční přesun, úklid", hzs: "08–11/2026: 524 h = 199 120 Kč", vv: "11 odpadových položek (odvoz + skládkovné) = 247 597 Kč", dopad: "Nutno doložit, zda ruční vynášení není součástí bouracích/odpadových položek", tag: `<span class="tag tag-check">K ověření proti VV</span>` },
-    { oblast: "Spodní stavba (XPS + drenáž/zásyp)", hzs: "11/2026: 130 h = 49 400 Kč", vv: "Mimo původní položky rozpočtu", dopad: "Vícepráce mimo rozpočet (+49 400 Kč)", tag: `<span class="tag tag-fact">Mimo rozpočet</span>` },
-    { oblast: "Odpojení, bourání a TZB + schodiště SO 06", hzs: "08–11: 150 h odpojení + 10 h S2 + 172 h bourání/TZB = 332 h (126 160 Kč)", vv: "Ve schodišti SO 06 zbývají 2 drobné bourací položky (3 799,80 Kč)", dopad: st.incRemBour ? "2 položky SO 06 v modelu odečteny (−3 799,80 Kč)" : "2 položky SO 06 ponechány ve zbytku k dokončení — k potvrzení", tag: `<span class="tag tag-check">K potvrzení SO 06</span>` },
-    { oblast: "Rozpracovaný prosinec (1.–4. 12. 2026)", hzs: "Deník: 160 h (60 800 Kč) / při +15 % klíči 184 h (69 920 Kč)", vv: "Překlady, vyzdívky Ytong/Porotherm, bourání oken, 2 kontejnery", dopad: st.incDec ? `V simulátoru přičteno jako vícepráce (+${st.decHod} h = ${fmtKc(st.decKc)}) — nutno ověřit překryv se zdivem` : "Mimo saldo — čeká na odsouhlasení deníku a oddělení od zbývajících položek", tag: `<span class="tag tag-check">Neodsouhlaseno</span>` }
+  // Blok 1: 4 KPI karty EKONOMIKY STAVBY
+  const kpis = [
+    { l: "Podepsaná smlouva", tag: "Doloženo", tc: "tag-fact", v: fmtKc(DATA.contract), s: "Vše přes AZIM (práce + materiál + odpady, 218 položek)", cls: "", vc: "" },
+    { l: "Nový objem prací AZIM", tag: "Model", tc: "tag-cond", v: fmtKc(st.azimTotal), s: `${fmtKc(st.azimDelta,true)} z obratu AZIM (${fmtTis(billedWork+st.decKc)} tis. provedeno + ${fmtTis(st.azimRemLabor)} tis. zbývá)`, cls: "kpi-blu", vc: "blu" },
+    { l: "Přímé výdaje J. Jermana", tag: "Přesun ≠ odpis", tc: "tag-check", v: fmtKc(st.unlimitDirect), s: `Materiál ${fmtTis(st.unlimitMat)} tis. (odhad 4. 11.) + odpady ${fmtTis(DATA.odpad)} tis.`, cls: "kpi-amb", vc: "amb" },
+    { l: "Celková ekonomika stavby", tag: "Odhad celku", tc: "tag-warn", v: fmtKc(st.projectTotal), s: `${fmtKc(st.projectDelta,true)} (${(st.projectDelta/DATA.contract*100).toFixed(1)} %) oproti podepsané smlouvě`, cls: "kpi-red", vc: "neg" }
   ];
-  document.getElementById("crossTable").innerHTML = `
-    <thead><tr><th>Oblast prací</th><th>Hodinová práce</th><th>Vazba na položky rozpočtu</th><th>Stav v aktuálním modelu</th><th>Klasifikace</th></tr></thead>
-    <tbody>${crossRows.map(c => `<tr><td><b>${c.oblast}</b></td><td>${c.hzs}</td><td class="mut">${c.vv}</td><td>${c.dopad}</td><td>${c.tag}</td></tr>`).join("")}</tbody>`;
+  document.getElementById("kpiGrid").innerHTML = kpis.map(k => `
+    <div class="kpi ${k.cls}">
+      <div class="top"><span class="lbl">${k.l}</span><span class="tag ${k.tc}">${k.tag}</span></div>
+      <div class="val ${k.vc}">${k.v}</div>
+      <div class="sub">${k.s}</div>
+    </div>`).join("");
 
-  // D. Model celkove ceny puvodniho rozsahu
-  const maxV = Math.max(DATA.contract, st.modelTotal) * 1.05;
+  // Blok 1: 2 vizualni pruhy
+  const maxV = Math.max(DATA.contract, st.projectTotal) * 1.05;
   const barRow = (title, tot, segs) => `
-    <div style="margin-bottom:11px">
-      <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px"><strong>${title}</strong><strong style="font-family:ui-monospace,Consolas,monospace">${fmtKc2(tot)}</strong></div>
+    <div style="margin-bottom:13px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><strong>${title}</strong><strong style="font-family:ui-monospace,Consolas,monospace">${fmtKc2(tot)}</strong></div>
       <div class="bar-big">${segs.map(s => {
         const p = Math.max(0, s.v) / maxV * 100;
-        return `<div class="seg" style="width:${p.toFixed(2)}%;background:${s.c}" title="${s.n}: ${fmtKc2(s.v)}">${p>10?`<b>${fmtTis(s.v)} tis.</b>`:""}</div>`;
+        return `<div class="seg" style="width:${p.toFixed(2)}%;background:${s.c}" title="${s.n}: ${fmtKc2(s.v)}">${p>9?`<b>${fmtTis(s.v)} tis.</b>`:""}${p>16?`<span style="font-size:10.5px;opacity:.92">${s.sh}</span>`:""}</div>`;
       }).join("")}</div>
     </div>`;
   document.getElementById("trueCompare").innerHTML =
-    barRow("PŮVODNÍ SMLOUVA (vše v jednom balíku přes AZIM)", DATA.contract, [
-      { v: DATA.contract - DATA.odpad - DATA.dmatBB, c: "#1e3a5f", n: "Stavební položky (práce + materiál v SP)" },
-      { v: DATA.dmatBB, c: "#d97706", n: "Samostatný materiál dle smlouvy (10 pol.)" },
-      { v: DATA.odpad, c: "#64748b", n: "Odpady dle smlouvy (11 pol.)" }
+    barRow("PODEPSANÁ SMLOUVA (vše v jednom balíku přes AZIM)", DATA.contract, [
+      { v: DATA.contract - DATA.odpad - DATA.dmatBB - st.matSPDed, c: "#1e3a5f", n: "Čisté práce ve smlouvě (po odečtu modelu materiálu)", sh: "Práce v rozpočtu" },
+      { v: DATA.dmatBB + st.matSPDed, c: "#d97706", n: "Materiál ve smlouvě", sh: "Materiál" },
+      { v: DATA.odpad, c: "#64748b", n: "Odpady ve smlouvě", sh: "Odpady" }
     ]) +
-    barRow("ORIENTAČNÍ MODEL CELKU (fakturace AZIM + odhad přímých výdajů Unlimitu)", st.modelTotal, [
-      { v: st.azimTotal - st.hzsTotalKc, c: "#1e3a5f", n: "Položkové práce AZIM" },
-      { v: st.hzsTotalKc, c: "#0369a1", n: `Hodinová práce AZIM (${st.hzsTotalHod} h)` },
-      { v: st.unlimitMat, c: "#d97706", n: "Odhad přímých nákupů materiálu Unlimitu (4. 11.)" },
-      { v: DATA.odpad, c: "#64748b", n: "Odpady převzaté Unlimitem (smluvní cena)" }
+    barRow("EKONOMIKA STAVBY TEĎ (fakturace AZIM + přímé nákupy Jiřího Jermana)", st.projectTotal, [
+      { v: st.azimTotal - st.hzsTotalKc, c: "#1e3a5f", n: "Položkové práce AZIM (provedené + zbývající)", sh: "Práce AZIM" },
+      { v: st.hzsTotalKc, c: "#0369a1", n: `Hodinová práce AZIM (${st.hzsTotalHod} h)`, sh: `Hodiny ${st.hzsTotalHod} h` },
+      { v: st.unlimitMat, c: "#d97706", n: "Přímý nákup materiálu Unlimitu (odhad 4. 11.)", sh: "Materiál (Unlimit)" },
+      { v: DATA.odpad, c: "#64748b", n: "Přímá úhrada odpadů Unlimitu", sh: "Odpady" }
     ]) +
-    `<div class="legend"><span><i class="sw" style="background:#1e3a5f"></i>Položky rozpočtu (AZIM)</span><span><i class="sw" style="background:#0369a1"></i>Hodinová práce (AZIM)</span><span><i class="sw" style="background:#d97706"></i>Materiál (odhad přímých nákupů Unlimitu)</span><span><i class="sw" style="background:#64748b"></i>Odpady (smluvní cena)</span></div>`;
+    `<div class="legend">
+      <span><i class="sw" style="background:#1e3a5f"></i>Položkové práce (AZIM)</span>
+      <span><i class="sw" style="background:#0369a1"></i>Hodinová práce (AZIM)</span>
+      <span><i class="sw" style="background:#d97706"></i>Materiál (přesun z AZIM → nákup Unlimit)</span>
+      <span><i class="sw" style="background:#64748b"></i>Odpady (přesun z AZIM → úhrada Unlimit)</span>
+    </div>`;
 
+  // Blok 2: 4 drivery rozdilu
   const decomps = [
-    { l: "Rozdíl odhadu materiálu proti smluvnímu odečtu", s: st.useCap ? "Samostatné dodávky −47,6 tis. vs. 8 podhodnocených pol. +41,9 tis." : "Bez omezení: jen rozdíl samostatných dodávek", v: st.matPriceDiff },
-    { l: "Přesun škrábání / otlučení z plochy do hodin", s: `Listopad 121 h (+46,0 tis.) vs. odečtené položky (${fmtTis(-st.dupTotal)} tis.)`, v: st.swapSkrab },
-    { l: "Hodinová práce: kontejnery, ruční přesun, úklid (524 h)", s: "K ověření proti položkám rozpočtu", v: st.hzsKont },
-    { l: `Hodinová práce mimo původní rozpočet (${st.hzsMimoVVHod} h)`, s: `Odpojení 150 h + S2 10 h · spodní stavba 130 h · bour./TZB 172 h${st.decHod?` · prosinec ${st.decHod} h`:""}${st.futHod?` · plán ${st.futHod} h`:""}`, v: st.hzsMimoVV }
+    { l: "1. Přesun škrábání a otlučení z plochy do hodin", tag: st.swapSkrab<=0?"Úspora":"Nárůst", tc: st.swapSkrab<=0?"tag-fact":"tag-warn", s: `Listopad 121 h (+45 980 Kč) proti odečteným položkám v ploše (${fmtKc(-st.dupTotal)}) — nic se neplatí dvakrát`, v: st.swapSkrab },
+    { l: "2. Přímý nákup materiálu (odhad trhu vs. odečet ze smlouvy)", tag: st.matPriceDiff<=0?"Úspora (odhad)":"Nárůst (odhad)", tc: st.matPriceDiff<=0?"tag-fact":"tag-warn", s: st.useCap ? "10 samostatných materiálů levněji (−47 632 Kč), ale 8 podhodnocených položek dráž (+41 897 Kč)" : "Bez omezení záporné práce: jen úspora na 10 samostatných materiálech", v: st.matPriceDiff },
+    { l: "3. Kontejnery, ruční nakládka, vynášení a úklid (524 h)", tag: "K ověření proti VV", tc: "tag-check", s: "Odvoz a skládkovné platí Unlimit přímo; ruční manipulace šla přes hodiny AZIM", v: st.hzsKont },
+    { l: `4. Práce navíc mimo původní rozpočet (${st.hzsMimoVVHod} h)`, tag: "Doloženo v soupisech", tc: "tag-cond", s: `Odpojení domu (150 h + S2 10 h) · spodní stavba XPS/drenáž (130 h) · bourání/TZB (172 h)${st.decHod?` · prosinec (${st.decHod} h)`:""}${st.futHod?` · další plán (${st.futHod} h)`:""}`, v: st.hzsMimoVV }
   ];
-  const maxD = Math.max(200000, ...decomps.map(d => Math.abs(d.v)));
+  const maxD = Math.max(210000, ...decomps.map(d => Math.abs(d.v)));
   document.getElementById("deltaDecomp").innerHTML = decomps.map(d => `
-    <div style="margin-bottom:10px">
-      <div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin-bottom:3px">
-        <div><b>${d.l}</b><div class="mut" style="font-size:11.5px">${d.s}</div></div>
-        <strong class="${d.v>=0?'neg':'pos'}" style="font-family:ui-monospace,Consolas,monospace;white-space:nowrap">${fmtKc2(d.v,true)}</strong>
+    <div class="driver-row">
+      <div class="driver-top">
+        <span><b>${d.l}</b> <span class="tag ${d.tc}">${d.tag}</span></span>
+        <span class="driver-val ${d.v>=0?'neg':'pos'}">${fmtKc2(d.v,true)}</span>
       </div>
+      <div class="driver-sub">${d.s}</div>
       <div class="bar-track"><div style="width:${(Math.abs(d.v)/maxD*100).toFixed(1)}%;background:${d.v>=0?'var(--bad)':'var(--ok)'}"></div></div>
-    </div>`).join("") + `<div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1.5px solid var(--line);font-weight:700;font-size:13px"><span>MODELOVÝ ROZDÍL CELKU (ODHAD)</span><span class="neg" style="font-family:ui-monospace,Consolas,monospace">${fmtKc2(st.modelDelta,true)} (${(st.modelDelta/DATA.contract*100).toFixed(1)} %)</span></div>`;
+    </div>`).join("") +
+    `<div class="sum-banner"><span>CELKOVÝ ROZDÍL STAVBY PROTI SMLOUVĚ</span><span class="sv">${fmtKc2(st.projectDelta,true)} (${(st.projectDelta/DATA.contract*100).toFixed(1)} %)</span></div>`;
 
+  // Blok 2: Tri pohledy bilance
   document.getElementById("trueTable").innerHTML = `
-    <thead><tr><th>Vrstva orientačního modelu</th><th class="num">Smlouva</th><th class="num">Model</th><th class="num">Rozdíl</th></tr></thead>
+    <thead><tr><th>Vrstva ekonomiky stavby</th><th class="num">Podepsáno</th><th class="num">Teď celkem</th><th class="num">Rozdíl</th></tr></thead>
     <tbody>
-      <tr><td>1. Modelová fakturace AZIM celkem</td><td class="num">${fmtKc2(DATA.contract)}</td><td class="num blu"><b>${fmtKc2(st.azimTotal)}</b></td><td class="num blu">${fmtKc2(st.azimDelta,true)}</td></tr>
-      <tr><td>2. Odhad přímých výdajů Unlimitu (přesun)</td><td class="num mut">v AZIM</td><td class="num amb"><b>${fmtKc2(st.unlimitDirect)}</b></td><td class="num amb">přesun</td></tr>
+      <tr><td><b>1. Zakázka AZIM celkem</b> (položky + hodiny)</td><td class="num">${fmtKc2(DATA.contract)}</td><td class="num blu"><b>${fmtKc2(st.azimTotal)}</b></td><td class="num blu">${fmtKc2(st.azimDelta,true)}</td></tr>
+      <tr><td><b>2. Přímé výdaje Jiřího Jermana</b> (≠ odpis)</td><td class="num mut">bylo v AZIM</td><td class="num amb"><b>${fmtKc2(st.unlimitDirect)}</b></td><td class="num amb">přesun</td></tr>
       <tr><td style="padding-left:16px">• Samostatný materiál (10 pol., odhad 4. 11.)</td><td class="num mut">${fmtKc2(DATA.dmatBB)}</td><td class="num">${fmtKc2(DATA.dmatMarket)}</td><td class="num pos">${fmtKc2(r2(DATA.dmatMarket-DATA.dmatBB),true)}</td></tr>
       <tr><td style="padding-left:16px">• Materiál ze 115 stavebních pol. (odhad 4. 11.)</td><td class="num mut">${fmtKc2(st.matSPDed)}</td><td class="num">${fmtKc2(DATA.workMatRaw)}</td><td class="num neg">${fmtKc2(r2(DATA.workMatRaw-st.matSPDed),true)}</td></tr>
       <tr><td style="padding-left:16px">• Odpady (11 pol., smluvní cena)</td><td class="num mut">${fmtKc2(DATA.odpad)}</td><td class="num">${fmtKc2(DATA.odpad)}</td><td class="num mut">0,00 Kč</td></tr>
-      <tr class="hi-amb"><td>3. Orientační součet modelu (1 + 2)</td><td class="num">${fmtKc2(DATA.contract)}</td><td class="num">${fmtKc2(st.modelTotal)}</td><td class="num">${fmtKc2(st.modelDelta,true)}</td></tr>
+      <tr class="hi-red"><td>3. CELKOVÁ CENA STAVBY PRO J. JERMANA (1+2)</td><td class="num">${fmtKc2(DATA.contract)}</td><td class="num">${fmtKc2(st.projectTotal)}</td><td class="num">${fmtKc2(st.projectDelta,true)}</td></tr>
     </tbody>`;
 
-  // E. Profese a 7 objektu (nezakryvat zapornou praci pri vypnutem omezeni!)
+  document.getElementById("decCallout").innerHTML = st.incDec
+    ? `<b>Prosinec 1.–4. 12. je započten v simulátoru:</b> +${st.decHod} h = <b>${fmtKc2(st.decKc)}</b> (překlady, vyzdívky, bourání oken, 2 kontejnery — čeká na potvrzení deníku).`
+    : `<b>Mimo součet nahoře (k odsouhlasení):</b> Stavební deník za <b>1.–4. 12. 2026</b> hlásí dalších <b>160 h = 60 800 Kč</b> (překlady, vyzdívky, bourání oken, 2 kontejnery; při klíči +15 % 184 h = 69 920 Kč). V simulátoru dole je lze jedním klikem započítat.`;
+
+  // Blok 3: Ucet zmen smlouvy AZIM
+  document.getElementById("azimBridgeTable").innerHTML = `
+    <thead><tr><th>Krok přepočtu smlouvy AZIM</th><th class="num">Bez DPH</th><th class="num">Podíl</th></tr></thead>
+    <tbody>
+      <tr><td><b>Podepsaná smlouva PO SPMPROC-18862 (218 položek)</b></td><td class="num"><b>${fmtKc2(DATA.contract)}</b></td><td class="num">100,0 %</td></tr>
+      <tr><td>(→) Přesun na Unlimit: odpady (11 položek, smlouva)</td><td class="num amb">${fmtKc2(-DATA.odpad)}</td><td class="num amb">${(-DATA.odpad/DATA.contract*100).toFixed(1)} %</td></tr>
+      <tr><td>(→) Přesun na Unlimit: samostatný materiál (10 položek)</td><td class="num amb">${fmtKc2(-DATA.dmatBB)}</td><td class="num amb">${(-DATA.dmatBB/DATA.contract*100).toFixed(1)} %</td></tr>
+      <tr><td>(→) Přesun na Unlimit: materiál ze 115 stavebních položek</td><td class="num amb">${fmtKc2(-st.matSPDed)}</td><td class="num amb">${(-st.matSPDed/DATA.contract*100).toFixed(1)} %</td></tr>
+      <tr><td>(−) Odečet duplicitních ploch přesunutých do hodin</td><td class="num neg">${fmtKc2(-st.dupTotal)}</td><td class="num neg">${(-st.dupTotal/DATA.contract*100).toFixed(1)} %</td></tr>
+      <tr><td>(+) Hodinové práce AZIM celkem (${st.hzsTotalHod} h × 380 Kč/h)</td><td class="num blu">${fmtKc2(st.hzsTotalKc,true)}</td><td class="num blu">${(st.hzsTotalKc/DATA.contract*100).toFixed(1)} %</td></tr>
+      <tr class="hi-blu"><td>NOVÝ CELKOVÝ OBJEM ZAKÁZKY AZIM</td><td class="num">${fmtKc2(st.azimTotal)}</td><td class="num">${(st.azimTotal/DATA.contract*100).toFixed(1)} %</td></tr>
+      <tr><td>• z toho již provedeno a vyfakturováno (08–11${st.incDec?' + 12':''}/2026)</td><td class="num">${fmtKc2(billedWork + st.decKc)}</td><td class="num">${((billedWork+st.decKc)/st.azimTotal*100).toFixed(1)} %</td></tr>
+      <tr class="hi-ok"><td>• zbývající čistá práce AZIM k dokončení stavby</td><td class="num">${fmtKc2(st.azimRemLabor)}</td><td class="num">${(st.azimRemLabor/st.azimTotal*100).toFixed(1)} %</td></tr>
+    </tbody>`;
+
+  document.getElementById("azimRemNote").innerHTML =
+    `<b>Co toto číslo znamená pro dokončení:</b> Pokud stavbu dokončuje AZIM v režimu čisté práce (bez materiálu a odpadů), zbývá provést práce za cca <b>${fmtKc(st.azimRemLabor)}</b>${st.incRemBour?"":" (vč. 2 drobných bouracích položek schodiště za 3 800 Kč)"}. Pokud by stavbu dokončoval jiný dodavatel, jeho cena není zjištěna.`;
+
+  // Blok 4: Profese a 7 objektu
   const maxT = Math.max(...DATA.trades.map(t => Math.max(t.bb, t.mat_raw)));
   document.getElementById("tradeChart").innerHTML = DATA.trades.map(t => {
     const mat = st.useCap ? t.mat_cap : t.mat_raw, lab = r2(t.bb - mat);
     return `<div style="margin-bottom:9px;font-size:12.5px">
       <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px">
         <span><b>${t.obor}</b> (${t.count})</span>
-        <span style="font-family:ui-monospace,Consolas,monospace"><span class="${lab<0?'neg':''}">Práce ${fmtKc(lab)}</span> / Mat. ${fmtKc(mat)}</span>
+        <span style="font-family:ui-monospace,Consolas,monospace"><span class="${lab<0?'neg':'pos'}">Práce ${fmtKc(lab)}</span> / Mat. ${fmtKc(mat)}</span>
       </div>
       <div class="bar-track">
         ${lab > 0 ? `<div style="width:${(lab/maxT*100).toFixed(1)}%;background:var(--ok)"></div>` : ""}
@@ -784,7 +685,7 @@ function render(st) {
     const dup = r2(s.dup_skrab + (st.incOtluc ? s.dup_otluc : 0) + (st.incRemBour ? s.rem_bour : 0));
     const rem = r2(s.total - s.done - s.odpad - s.dmat - mat - dup);
     return `<div style="margin-bottom:9px;font-size:12.5px">
-      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px"><span><b>${s.so} · ${s.name}</b></span><span style="font-family:ui-monospace,Consolas,monospace">Rozpočet ${fmtKc(s.total)} · Zbytek ${fmtKc(rem)}</span></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px"><span><b>${s.so} · ${s.name}</b></span><span style="font-family:ui-monospace,Consolas,monospace">Rozpočet ${fmtKc(s.total)} · Zbýv. práce ${fmtKc(rem)}</span></div>
       <div class="bar-track">
         <div style="width:${(s.done/maxS*100).toFixed(1)}%;background:#1e3a5f"></div>
         <div style="width:${(Math.max(0,rem)/maxS*100).toFixed(1)}%;background:var(--ok)"></div>
@@ -793,7 +694,7 @@ function render(st) {
         <div style="width:${(dup/maxS*100).toFixed(1)}%;background:var(--bad)"></div>
       </div>
     </div>`;
-  }).join("");
+  }).join("") + `<div class="legend"><span><i class="sw" style="background:#1e3a5f"></i>Hotovo</span><span><i class="sw" style="background:var(--ok)"></i>Zbývající práce</span><span><i class="sw" style="background:var(--amb)"></i>Materiál (Unlimit)</span><span><i class="sw" style="background:#64748b"></i>Odpady</span><span><i class="sw" style="background:var(--bad)"></i>Odečty ploch</span></div>`;
 
   let soTot=0, soDone=0, soOdp=0, soMat=0, soDup=0, soRem=0;
   const soRows = DATA.sos.map(s => {
@@ -805,13 +706,43 @@ function render(st) {
     return `<tr><td><b>${s.so} · ${s.name}</b></td><td class="num">${fmtKc2(s.total)}</td><td class="num">${fmtKc2(s.done)}</td><td class="num amb">${s.odpad?fmtKc2(-s.odpad):"—"}</td><td class="num amb">${fmtKc2(-(s.dmat+mat))}</td><td class="num neg">${dup?fmtKc2(-dup):"—"}</td><td class="num ${rem>=0?'pos':'neg'}"><b>${fmtKc2(rem)}</b></td></tr>`;
   }).join("");
   document.getElementById("soTable").innerHTML = `
-    <thead><tr><th>Stavební objekt (7 ks)</th><th class="num">Rozpočet</th><th class="num">Vyfakturováno</th><th class="num">Odpady</th><th class="num">Materiál (D+ a SP)</th><th class="num">Odečty duplicit</th><th class="num">Model zbýv. práce</th></tr></thead>
+    <thead><tr><th>Stavební objekt (7 ks)</th><th class="num">Rozpočet</th><th class="num">Hotovo (pol.)</th><th class="num">Odpady (→Unl.)</th><th class="num">Materiál (→Unl.)</th><th class="num">Odečty ploch</th><th class="num">Zbývající práce</th></tr></thead>
     <tbody>${soRows}
-      <tr class="tot"><td>CELKEM (7 objektů)</td><td class="num">${fmtKc2(soTot)}</td><td class="num">${fmtKc2(soDone)}</td><td class="num amb">${fmtKc2(-soOdp)}</td><td class="num amb">${fmtKc2(-soMat)}</td><td class="num neg">${fmtKc2(-soDup)}</td><td class="num pos">${fmtKc2(soRem)}</td></tr>
+      <tr class="tot"><td>CELKEM (7 objektů)<sup>*</sup></td><td class="num">${fmtKc2(soTot)}</td><td class="num">${fmtKc2(soDone)}</td><td class="num amb">${fmtKc2(-soOdp)}</td><td class="num amb">${fmtKc2(-soMat)}</td><td class="num neg">${fmtKc2(-soDup)}</td><td class="num pos">${fmtKc2(soRem)}</td></tr>
+    </tbody>`;
+
+  // Reaktivni krizova kontrola v detailu
+  const crossRows = [
+    { oblast: "Škrábání malby a nátěrů", hzs: "11/2026: 121 h = 45 980 Kč", vv: "1.–2. NP hotovo v S4; zbývají 3 pol. (3.–4. NP, schodiště; 908 m²) = 31 796 Kč", dopad: "Odečteno (−31 795,83 Kč) — v ploše se neúčtuje", tag: `<span class="tag tag-cond">Odečteno v modelu</span>` },
+    { oblast: "Otlučení omítek stropů", hzs: "Možný překryv s listopadovými hodinami omítek a bourání", vv: "5 položek (SO 01–04, 06; 472 m²) = 28 323 Kč", dopad: st.incOtluc ? "Odečteno (−28 323,00 Kč) → přesun do hodin šetří −14 139 Kč" : "Ponecháno v rozpočtu — k ověření rozsahu", tag: st.incOtluc ? `<span class="tag tag-cond">Odečteno v modelu</span>` : `<span class="tag tag-check">Ponecháno · k ověření</span>` },
+    { oblast: "Kontejnery, ruční přesun, úklid", hzs: "08–11/2026: 524 h = 199 120 Kč", vv: "11 odpadových položek (odvoz + skládkovné) = 247 597 Kč", dopad: "Ověřit proti položkám, zda ruční vynášení není v bourání/odpadech", tag: `<span class="tag tag-check">K ověření proti VV</span>` },
+    { oblast: "Spodní stavba (XPS + drenáž/zásyp)", hzs: "11/2026: 130 h = 49 400 Kč", vv: "Mimo původní rozpočet", dopad: "Práce navíc mimo rozpočet (+49 400 Kč)", tag: `<span class="tag tag-fact">Mimo rozpočet</span>` },
+    { oblast: "Odpojení, bourání a TZB + SO 06", hzs: "08–11: 150 h odpojení + 10 h S2 + 172 h bourání/TZB = 332 h (126 160 Kč)", vv: "Ve schodišti SO 06 zbývají 2 drobné bourací položky (3 799,80 Kč)", dopad: st.incRemBour ? "2 položky SO 06 odečteny (−3 799,80 Kč)" : "2 položky SO 06 ponechány ve zbytku — k potvrzení", tag: `<span class="tag tag-check">K potvrzení SO 06</span>` },
+    { oblast: "Rozpracovaný prosinec (1.–4. 12.)", hzs: "Deník: 160 h (60 800 Kč) / při +15 % 184 h (69 920 Kč)", vv: "Překlady, vyzdívky Ytong/Porotherm, bourání oken, 2 kontejnery", dopad: st.incDec ? `Započteno v modelu (+${st.decHod} h = ${fmtKc(st.decKc)}) — ověřit překryv se zdivem` : "Mimo součet — čeká na odsouhlasení deníku", tag: `<span class="tag tag-check">Neodsouhlaseno</span>` }
+  ];
+  document.getElementById("crossTable").innerHTML = `
+    <thead><tr><th>Oblast prací</th><th>Hodinová práce</th><th>Vazba na položky rozpočtu</th><th>Stav v aktuálním modelu</th><th>Klasifikace</th></tr></thead>
+    <tbody>${crossRows.map(c => `<tr><td><b>${c.oblast}</b></td><td>${c.hzs}</td><td class="mut">${c.vv}</td><td>${c.dopad}</td><td>${c.tag}</td></tr>`).join("")}</tbody>`;
+
+  // Doplnkovy blok: cash-flow a zaloha (jen v rozbalovaci priloze dole)
+  document.getElementById("settleNowTable").innerHTML = `
+    <tbody>
+      <tr><td>Vyfakturované práce 08–11/2026 (5 faktur)</td><td class="num">${fmtKc2(billedWork)}</td></tr>
+      ${st.incDec ? `<tr><td>(+) Rozpracovaný prosinec (${st.decHod} h)</td><td class="num blu">${fmtKc2(st.decKc,true)}</td></tr>` : ""}
+      <tr><td>(−) Doložené úhrady faktur (KB do 31. 10.)</td><td class="num">${fmtKc2(-verifiedPaidInv)}</td></tr>
+      <tr><td>(−) Zápočet přijaté zálohy Z920260001 (1. 9. 2026)</td><td class="num amb">${fmtKc2(-DATA.zaloha)}</td></tr>
+      <tr class="hi-ok"><td>Podmíněný zůstatek (při neuhrazení FA 5 a FA 6)</td><td class="num">${fmtKc2(st.settleNow,true)}</td></tr>
+    </tbody>`;
+
+  document.getElementById("settleFullTable").innerHTML = `
+    <tbody>
+      <tr><td>Zbývající čistá práce AZIM k dokončení</td><td class="num pos">${fmtKc2(st.azimRemLabor)}</td></tr>
+      <tr><td>(+) Podmíněný zůstatek z dosavadních faktur po zápočtu zálohy</td><td class="num">${fmtKc2(st.settleNow,true)}</td></tr>
+      <tr class="hi-blu"><td>Zbývající doplatek AZIMu do dokončení zakázky</td><td class="num">${fmtKc2(st.cashLeftFull)}</td></tr>
     </tbody>`;
 }
 
-["chkOtluc","chkCap","chkRemBour","chkDec","chkDec15","chkFa5Sim","chkFa6Sim","futHzs"].forEach(id => {
+["chkOtluc","chkCap","chkRemBour","chkDec","chkDec15","futHzs"].forEach(id => {
   document.getElementById(id).addEventListener("input", () => render(getState()));
 });
 
