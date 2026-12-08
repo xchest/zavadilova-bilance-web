@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Návrh A · Tok peněz (Sankey + IBCS) — BD Zavadilova 22</title>
+<title>BD Zavadilova 22 — Bilance a ekonomika stavby (AZIM ↔ Unlimit DB)</title>
 <style>
 :root{
   --bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;
@@ -84,12 +84,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-
 
 <nav class="topbar">
   <div class="nav-pills">
-    <span style="opacity:.75;margin-right:4px">Verze vzhledu:</span>
-    <a href="index.html" class="active">Návrh A · Tok peněz (Sankey)</a>
-    <a href="ibcs-cfo.html">Návrh B · IBCS CFO One-Pager</a>
-    <a href="prezentace.html">Návrh C · Prezentace (3 slidy)</a>
+    <a href="index.html" class="active">📊 Přehled (Tok peněz)</a>
+    <a href="detail.html">📐 Podrobný technický rozpis</a>
   </div>
-  <span>BD Zavadilova 22 · 8. 12. 2026 · bez DPH</span>
+  <span>BD Zavadilova 22 · 8. 12. 2026 · všechny částky bez DPH</span>
 </nav>
 
 <div class="wrap">
@@ -134,7 +132,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-
       <button class="pill-btn" onclick="openDrawer('hodiny')">⏱️ Hodiny (1 107 h)</button>
       <button class="pill-btn" onclick="openDrawer('faktury')">🧾 Faktury a záloha</button>
     </div>
-    <button class="pill-btn" onclick="openDrawer('sim')">⚙️ Simulátor</button>
+    <div style="display:flex;gap:7px">
+      <a class="pill-btn" style="text-decoration:none;background:#0f172a;color:#fff;border-color:#0f172a" href="detail.html">📐 Technický rozpis →</a>
+      <button class="pill-btn" onclick="openDrawer('sim')">⚙️ Simulátor</button>
+    </div>
   </section>
 </div>
 
