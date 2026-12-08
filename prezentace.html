@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Návrh C · Prezentace (3 slidy) — BD Zavadilova 22</title>
+<style>
+:root{
+  --bg:#f1f5f9;--card:#ffffff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;
+  --pri:#1e3a5f;--blu:#0284c7;--ok:#15803d;--bad:#dc2626;--amb:#d97706;
+  --ok-bg:#f0fdf4;--bad-bg:#fef2f2;--amb-bg:#fffbeb;--blu-bg:#f0f9ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:#0f172a;color:#cbd5e1;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
+.nav-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nav-pills a{color:#cbd5e1;text-decoration:none;padding:4px 10px;border-radius:999px;font-weight:600}
+.nav-pills a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav-pills a.active{background:#fff;color:#0f172a}
+.deck-wrap{max-width:1080px;width:100%;margin:18px auto 28px;padding:0 16px;flex:1;display:flex;flex-direction:column}
+.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:720px){.stepper{grid-template-columns:1fr}}
+.step-btn{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:11px;border:1.5px solid var(--line);background:#fff;cursor:pointer;text-align:left;transition:.14s;font:inherit}
+.step-btn:hover{border-color:#94a3b8}
+.step-btn.active{border-color:var(--pri);background:var(--pri);color:#fff}
+.step-num{width:26px;height:26px;border-radius:999px;background:#e2e8f0;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.step-btn.active .step-num{background:#fde68a;color:#0f172a}
+.step-lbl{font-weight:700;font-size:13.5px;line-height:1.25}
+.step-sub{font-size:11.5px;opacity:.75}
+.slide{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 32px;box-shadow:0 8px 30px rgba(15,23,42,.06);flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:520px}
+@media(max-width:680px){.slide{padding:20px 18px}}
+.slide-kicker{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--blu);font-weight:700;margin-bottom:4px}
+.slide h1{font-size:26px;margin:0 0 10px;line-height:1.2;letter-spacing:-.02em}
+.slide-lead{font-size:15.5px;color:var(--mut);margin:0 0 22px;max-width:820px}
+.eq-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin:10px 0 24px}
+@media(max-width:820px){.eq-grid{grid-template-columns:1fr}}
+.eq-op{font-size:26px;font-weight:800;color:#94a3b8;text-align:center}
+.eq-box{border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;background:#f8fafc}
+.eq-box.blu-b{border-color:#bae6fd;background:var(--blu-bg)}
+.eq-box.amb-b{border-color:#fde68a;background:var(--amb-bg)}
+.eq-box.red-b{border-color:#fecaca;background:var(--bad-bg)}
+.eq-box .t{font-size:12.5px;font-weight:700;color:var(--mut);text-transform:uppercase}
+.eq-box .v{font-size:28px;font-weight:800;font-family:ui-monospace,Consolas,monospace;margin:6px 0 4px}
+.eq-box .s{font-size:12.5px;color:var(--mut)}
+.bar-big{height:44px;border-radius:10px;overflow:hidden;display:flex;border:1px solid var(--line);margin:8px 0 14px}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:700;font-family:ui-monospace,Consolas,monospace;border-right:1px solid rgba(255,255,255,.25);padding:0 6px}
+.cards4{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:8px 0 18px}
+@media(max-width:760px){.cards4{grid-template-columns:1fr}}
+.d-card{border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.12s}
+.d-card:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.d-card.good{border-color:#bbf7d0;background:var(--ok-bg)}
+.d-card.bad{border-color:#fecaca;background:var(--bad-bg)}
+.d-card .dv{font-size:28px;font-weight:800;font-family:ui-monospace,Consolas,monospace;margin:6px 0}
+.split2{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;margin:6px 0 16px}
+@media(max-width:840px){.split2{grid-template-columns:1fr}}
+.neg-item{padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#f8fafc}
+.neg-item b{font-size:13.5px}
+.neg-item p{margin:3px 0 0;font-size:12.5px;color:var(--mut)}
+.trade-row{margin-bottom:11px;font-size:13.5px}
+.track{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;display:flex;margin-top:4px}
+.slide-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--line);margin-top:14px}
+.btn{font:13.5px/1.2 inherit;font-weight:700;padding:9px 16px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--pri)}
+.btn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.btn.ghost{font-size:12.5px;padding:7px 11px;font-weight:600}
+.pos{color:var(--ok)}.neg{color:var(--bad)}.blu{color:var(--blu)}.amb{color:var(--amb)}
+.hidden{display:none!important}
+
+/* Drawer */
+.drawer-bg{position:fixed;inset:0;background:rgba(15,23,42,.38);opacity:0;pointer-events:none;transition:.16s;z-index:50}
+.drawer-bg.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,95vw);background:#fff;box-shadow:-12px 0 36px rgba(15,23,42,.18);transform:translateX(100%);transition:.18s ease;z-index:51;display:flex;flex-direction:column}
+.drawer.open{transform:translateX(0)}
+.drawer-hdr{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer-hdr h3{margin:0;font-size:16px}
+.drawer-close{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font-weight:700}
+.drawer-body{padding:16px 18px;overflow-y:auto;flex:1}
+.dr-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:12px}
+.dr-tbl th{text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--line);color:var(--mut);background:#f8fafc}
+.dr-tbl td{padding:7px 8px;border-bottom:1px solid var(--line)}
+.dr-tbl .num{text-align:right;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+.dr-tbl .tot td{font-weight:700;border-top:1.5px solid #94a3b8;background:#f8fafc}
+.dr-tbl .hi td{font-weight:700;background:var(--ok-bg)}
+.dr-h4{margin:14px 0 7px;font-size:13.5px}
+.dr-sub{font-size:11.5px;color:var(--mut)}
+.dr-note{font-size:12.5px;color:var(--mut);background:#f8fafc;border-left:3px solid var(--blu);padding:9px 11px;border-radius:0 7px 7px 0}
+.dr-card{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:9px}
+.dr-pill{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--amb-bg);color:#92400e}
+.sim-item{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="nav-pills">
+    <span style="opacity:.75;margin-right:4px">Verze vzhledu:</span>
+    <a href="index.html">Návrh A · Tok peněz (Sankey)</a>
+    <a href="ibcs-cfo.html">Návrh B · IBCS CFO One-Pager</a>
+    <a href="prezentace.html" class="active">Návrh C · Prezentace (3 slidy)</a>
+  </div>
+  <span>Ovládání: tlačítka nebo šipky ← / → na klávesnici</span>
+</nav>
+
+<div class="deck-wrap">
+  <div class="stepper">
+    <button class="step-btn active" id="st1" onclick="go(1)">
+      <span class="step-num">1</span>
+      <div><div class="step-lbl">Celková bilance stavby</div><div class="step-sub">Smlouva vs. AZIM + Unlimit</div></div>
+    </button>
+    <button class="step-btn" id="st2" onclick="go(2)">
+      <span class="step-num">2</span>
+      <div><div class="step-lbl">Proč rozdíl +355 tis. Kč?</div><div class="step-sub">4 jasné příčiny bez dvojího placení</div></div>
+    </button>
+    <button class="step-btn" id="st3" onclick="go(3)">
+      <span class="step-num">3</span>
+      <div><div class="step-lbl">Co zbývá a 5 bodů k dohodě</div><div class="step-sub">Zbývající profese a otevřené otázky</div></div>
+    </button>
+  </div>
+
+  <!-- SLIDE 1 -->
+  <section class="slide" id="slide1"></section>
+  <!-- SLIDE 2 -->
+  <section class="slide hidden" id="slide2"></section>
+  <!-- SLIDE 3 -->
+  <section class="slide hidden" id="slide3"></section>
+</div>
+
+<div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-hdr">
+    <h3 id="drawerTitle">Detail</h3>
+    <button class="drawer-close" onclick="closeDrawer()">Zavřít ✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<script src="shared-data.js"></script>
+<script>
+const opts = { incOtluc: true, useCap: true, incRemBour: false, incDec: false, dec15: false, futHod: 0 };
+let activeSlide = 1, currentDrawer = null;
+
+function go(n) {
+  activeSlide = Math.max(1, Math.min(3, n));
+  [1, 2, 3].forEach(i => {
+    document.getElementById("slide" + i).classList.toggle("hidden", i !== activeSlide);
+    document.getElementById("st" + i).classList.toggle("active", i === activeSlide);
+  });
+}
+
+function render() {
+  const st = ZAV.compute(opts);
+  const D = ZAV.DATA;
+  const foot = (prev, next) => `
+    <div class="slide-foot">
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn ghost" onclick="openDrawer('azim')">Přepočet AZIM</button>
+        <button class="btn ghost" onclick="openDrawer('faktury')">Faktury &amp; záloha</button>
+        <button class="btn ghost" onclick="openDrawer('sim')">⚙️ Simulátor</button>
+      </div>
+      <div style="display:flex;gap:8px">
+        ${prev ? `<button class="btn" onclick="go(${prev})">← Zpět</button>` : ""}
+        ${next ? `<button class="btn pri" onclick="go(${next})">Další krok →</button>` : `<button class="btn pri" onclick="go(1)">↺ Znovu od kroku 1</button>`}
+      </div>
+    </div>`;
+
+  // SLIDE 1
+  const maxV = Math.max(D.contract, st.projectTotal);
+  const p = v => (Math.max(0, v) / maxV * 100).toFixed(1) + "%";
+  document.getElementById("slide1").innerHTML = `
+    <div>
+      <div class="slide-kicker">Krok 1 ze 3 · Celková ekonomika BD Zavadilova 22 (bez DPH)</div>
+      <h1>Materiál a odpady nezmizely — jen se přesunuly na Jiřího Jermana</h1>
+      <p class="slide-lead">Zakázka AZIMu klesla z 3,03 mil. na 2,01 mil. Kč, ale zbývající materiál a odpady (~1,37 mil. Kč) musí objednatel zaplatit napřímo. Celková cena stavby tak vychází na <b>${ZAV.fmtMil(st.projectTotal)}</b>.</p>
+
+      <div class="eq-grid">
+        <div class="eq-box blu-b" style="cursor:pointer" onclick="openDrawer('azim')">
+          <div class="t">Nový objem AZIM (jen práce)</div>
+          <div class="v blu">${ZAV.fmtKc(st.azimTotal)}</div>
+          <div class="s">Hotovo ${ZAV.fmtTis(st.billedWork+st.decKc)} · zbývá ${ZAV.fmtTis(st.azimRemLabor)}</div>
+        </div>
+        <div class="eq-op">+</div>
+        <div class="eq-box amb-b" style="cursor:pointer" onclick="openDrawer('material')">
+          <div class="t">Přímé nákupy J. Jermana</div>
+          <div class="v amb">${ZAV.fmtKc(st.unlimitDirect)}</div>
+          <div class="s">Materiál ${ZAV.fmtTis(st.unlimitMat)} + odpady ${ZAV.fmtTis(D.odpad)}</div>
+        </div>
+        <div class="eq-op">=</div>
+        <div class="eq-box red-b">
+          <div class="t">Celá stavba (vs. smlouva 3,03 mil.)</div>
+          <div class="v neg">${ZAV.fmtKc(st.projectTotal)}</div>
+          <div class="s"><b class="neg">${ZAV.fmtKc(st.projectDelta, true)} (${st.projectDeltaPct.toFixed(1)} %)</b> nad původní smlouvu</div>
+        </div>
+      </div>
+
+      <div style="font-size:13px;font-weight:700;display:flex;justify-content:space-between"><span>PODEPSÁNO (vše přes AZIM)</span><span>${ZAV.fmtKc(D.contract)}</span></div>
+      <div class="bar-big">
+        <div class="seg" style="width:${p(D.contract-D.odpad-D.dmatBB-st.matSPDed)};background:#1e3a5f">Práce ${ZAV.fmtTis(D.contract-D.odpad-D.dmatBB-st.matSPDed)}</div>
+        <div class="seg" style="width:${p(D.dmatBB+st.matSPDed)};background:#d97706">Materiál ${ZAV.fmtTis(D.dmatBB+st.matSPDed)}</div>
+        <div class="seg" style="width:${p(D.odpad)};background:#64748b">${ZAV.fmtTis(D.odpad)}</div>
+      </div>
+
+      <div style="font-size:13px;font-weight:700;display:flex;justify-content:space-between"><span>EKONOMIKA TEĎ (AZIM + přímé nákupy Unlimitu)</span><span>${ZAV.fmtKc(st.projectTotal)}</span></div>
+      <div class="bar-big">
+        <div class="seg" style="width:${p(st.azimTotal-st.hzsTotalKc)};background:#1e3a5f">Práce ${ZAV.fmtTis(st.azimTotal-st.hzsTotalKc)}</div>
+        <div class="seg" style="width:${p(st.hzsTotalKc)};background:#0284c7">Hodiny ${ZAV.fmtTis(st.hzsTotalKc)}</div>
+        <div class="seg" style="width:${p(st.unlimitMat)};background:#d97706">Unlimit mat. ${ZAV.fmtTis(st.unlimitMat)}</div>
+        <div class="seg" style="width:${p(D.odpad)};background:#64748b">${ZAV.fmtTis(D.odpad)}</div>
+      </div>
+    </div>
+    ${foot(null, 2)}`;
+
+  // SLIDE 2
+  document.getElementById("slide2").innerHTML = `
+    <div>
+      <div class="slide-kicker">Krok 2 ze 3 · Přesný původ rozdílu ${ZAV.fmtKc(st.projectDelta, true)}</div>
+      <h1>Dvě věci šetří peníze, dvě věci stavbu zdražují</h1>
+      <p class="slide-lead">Přesun škrábání do hodin ani přímý nákup materiálu stavbu neprodražují. Celý nárůst tvoří <b>524 h ručního přesunu/kontejnerů</b> a <b>${st.hzsMimoVVHod} h prací mimo rozpočet</b>.</p>
+
+      <div class="cards4">
+        <div class="d-card good" onclick="openDrawer('hodiny')">
+          <div><b>1 · Škrábání a otlučení (hodiny vs. plocha)</b></div>
+          <div class="dv pos">${ZAV.fmtKc(st.swapSkrab, true)}</div>
+          <div style="font-size:13px;color:var(--mut)">121 h v listopadu (+46 tis.) oproti odečteným plochám (${ZAV.fmtTis(-st.dupTotal)}) — nic se neplatí dvakrát.</div>
+        </div>
+        <div class="d-card good" onclick="openDrawer('material')">
+          <div><b>2 · Nákup materiálu napřímo (odhad trhu)</b></div>
+          <div class="dv ${st.matPriceDiff<=0?'pos':'neg'}">${ZAV.fmtKc(st.matPriceDiff, true)}</div>
+          <div style="font-size:13px;color:var(--mut)">10 samostatných dodávek vyjde levněji (−47,6 tis.), ale 8 podhodnocených položek dráž (+41,9 tis.).</div>
+        </div>
+        <div class="d-card bad" onclick="openDrawer('hodiny')">
+          <div><b>3 · Kontejnery, ruční nakládka, úklid (524 h)</b></div>
+          <div class="dv neg">${ZAV.fmtKc(st.hzsKont, true)}</div>
+          <div style="font-size:13px;color:var(--mut)">Odvoz a skládkovné platí Jirka přímo, ruční vynášení šlo v hodinách (k ověření oproti rozpočtu).</div>
+        </div>
+        <div class="d-card bad" onclick="openDrawer('hodiny')">
+          <div><b>4 · Práce navíc mimo původní rozpočet (${st.hzsMimoVVHod} h)</b></div>
+          <div class="dv neg">${ZAV.fmtKc(st.hzsMimoVV, true)}</div>
+          <div style="font-size:13px;color:var(--mut)">Odpojení objektu (150+10 h), spodní stavba XPS/drenáž (130 h), bourání a TZB (172 h)${st.decHod?` + prosinec ${st.decHod} h`:""}.</div>
+        </div>
+      </div>
+
+      <div style="background:var(--amb-bg);border:1px solid #fde68a;border-radius:10px;padding:11px 14px;font-size:13.5px">
+        <b>Pozor na prosinec 1.–4. 12. 2026:</b> ${st.incDec ? `Započteno v modelu (+${st.decHod} h = ${ZAV.fmtKc(st.decKc)}).` : `Stavební deník hlásí dalších <b>160 h = 60 800 Kč</b> (překlady, vyzdívky, 2 kontejnery) — zatím <b>mimo součet</b>, čeká na odsouhlasení.`}
+      </div>
+    </div>
+    ${foot(1, 3)}`;
+
+  // SLIDE 3
+  const topTrades = D.trades.slice(0, 6);
+  const maxT = Math.max(...topTrades.map(t => t.bb));
+  document.getElementById("slide3").innerHTML = `
+    <div>
+      <div class="slide-kicker">Krok 3 ze 3 · Dokončení stavby a body pro jednání u stolu</div>
+      <h1>Zbývá dokončit čistou práci za ${ZAV.fmtKc(st.azimRemLabor)} — a uzavřít 5 bodů</h1>
+      <div class="split2">
+        <div>
+          <h3 style="margin:0 0 12px;font-size:15px">Největší zbývající profese (práce vs. materiál)</h3>
+          ${topTrades.map(t => {
+            const mat = st.useCap ? t.mat_cap : t.mat_raw, lab = ZAV.r2(t.bb - mat);
+            return `<div class="trade-row">
+              <div style="display:flex;justify-content:space-between;gap:8px">
+                <b>${t.obor}</b>
+                <span style="font-family:ui-monospace,Consolas,monospace;font-size:12.5px"><span class="pos">${ZAV.fmtTis(lab)}</span> / <span class="amb">${ZAV.fmtTis(mat)}</span></span>
+              </div>
+              <div class="track">
+                <div style="width:${(Math.max(0,lab)/maxT*100).toFixed(1)}%;background:var(--ok)"></div>
+                <div style="width:${(Math.min(mat,maxT)/maxT*100).toFixed(1)}%;background:var(--amb)"></div>
+              </div>
+            </div>`;
+          }).join("")}
+          <button class="btn ghost" style="margin-top:6px" onclick="openDrawer('profese')">Zobrazit všech 9 profesí a 7 objektů →</button>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 12px;font-size:15px">5 bodů, které musíme s Jiřím Jermanem potvrdit</h3>
+          ${D.negotiation.map(x => `
+            <div class="neg-item">
+              <div style="display:flex;justify-content:space-between;gap:8px">
+                <b>${x.n}. ${x.title}</b>
+                <span style="font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:12.5px;color:var(--amb);white-space:nowrap">${x.impact}</span>
+              </div>
+              <p>${x.text}</p>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>
+    ${foot(2, null)}`;
+
+  if (currentDrawer && currentDrawer !== "sim") openDrawer(currentDrawer, true);
+}
+
+function openDrawer(sec, silent) {
+  currentDrawer = sec;
+  const st = ZAV.compute(opts);
+  if (sec === "sim") {
+    document.getElementById("drawerTitle").textContent = "Simulátor předpokladů (přepočítává všechny 3 slidy)";
+    document.getElementById("drawerBody").innerHTML = `
+      <label class="sim-item"><input type="checkbox" ${opts.incOtluc?"checked":""} onchange="opts.incOtluc=this.checked;render()"><span>Odečíst otlučení stropů (5 pol., −28 323 Kč)</span></label>
+      <label class="sim-item"><input type="checkbox" ${opts.useCap?"checked":""} onchange="opts.useCap=this.checked;render()"><span>Omezit odečet materiálu cenou položky (práce ≥ 0 Kč)</span></label>
+      <label class="sim-item"><input type="checkbox" ${opts.incRemBour?"checked":""} onchange="opts.incRemBour=this.checked;render()"><span>Odečíst 2 zbývající bourací pol. SO 06 (−3 800 Kč)</span></label>
+      <label class="sim-item"><input type="checkbox" ${opts.incDec?"checked":""} onchange="opts.incDec=this.checked;render();openDrawer('sim',true)"><span>Zahrnout prosinec 1.–4. 12. (160 h = +60 800 Kč)</span></label>
+      <label class="sim-item"><input type="checkbox" ${opts.dec15?"checked":""} ${opts.incDec?"":"disabled"} onchange="opts.dec15=this.checked;render()"><span>U prosince použít klíč +15 % (184 h = +69 920 Kč)</span></label>
+      <div style="padding:12px 0">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><b>Budoucí hodiny mimo rozpočet:</b><span>${opts.futHod} h</span></div>
+        <input type="range" min="0" max="400" step="10" value="${opts.futHod}" style="width:100%" oninput="opts.futHod=+this.value;render();openDrawer('sim',true)">
+      </div>`;
+  } else {
+    const res = ZAV.drawerHtml(sec, st);
+    document.getElementById("drawerTitle").textContent = res.title;
+    document.getElementById("drawerBody").innerHTML = res.body;
+  }
+  if (!silent) {
+    document.getElementById("drawerBg").classList.add("open");
+    document.getElementById("drawer").classList.add("open");
+  }
+}
+function closeDrawer() {
+  currentDrawer = null;
+  document.getElementById("drawerBg").classList.remove("open");
+  document.getElementById("drawer").classList.remove("open");
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeDrawer();
+  else if (!currentDrawer && e.key === "ArrowRight") go(activeSlide + 1);
+  else if (!currentDrawer && e.key === "ArrowLeft") go(activeSlide - 1);
+});
+render();
+</script>
+</body>
+</html>
