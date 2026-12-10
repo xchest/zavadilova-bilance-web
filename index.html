@@ -87,7 +87,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-
     <a href="index.html" class="active">📊 Přehled (Tok peněz)</a>
     <a href="detail.html">📐 Podrobný technický rozpis</a>
   </div>
-  <span>BD Zavadilova 22 · 8. 12. 2026 · všechny částky bez DPH</span>
+  <span>BD Zavadilova 22 · 10. 12. 2026 · všechny částky bez DPH</span>
 </nav>
 
 <div class="wrap">
@@ -293,8 +293,8 @@ function openDrawer(sec, silent) {
       <label class="sim-item"><input type="checkbox" ${opts.incOtluc?"checked":""} onchange="opts.incOtluc=this.checked;render()"><span><b>Odečíst otlučení stropů</b> (5 pol., −28 323 Kč)</span></label>
       <label class="sim-item"><input type="checkbox" ${opts.useCap?"checked":""} onchange="opts.useCap=this.checked;render()"><span><b>Omezit odečet materiálu cenou položky</b> (práce ≥ 0 Kč)</span></label>
       <label class="sim-item"><input type="checkbox" ${opts.incRemBour?"checked":""} onchange="opts.incRemBour=this.checked;render()"><span><b>Odečíst 2 zbývající bourací pol. SO 06</b> (−3 800 Kč)</span></label>
-      <label class="sim-item"><input type="checkbox" ${opts.incDec?"checked":""} onchange="opts.incDec=this.checked;render();openDrawer('sim',true)"><span><b>Zahrnout prosinec 1.–4. 12.</b> (160 h = +60 800 Kč)</span></label>
-      <label class="sim-item"><input type="checkbox" ${opts.dec15?"checked":""} ${opts.incDec?"":"disabled"} onchange="opts.dec15=this.checked;render()"><span><b>U prosince použít klíč +15 %</b> (184 h = +69 920 Kč)</span></label>
+      <label class="sim-item"><input type="checkbox" ${opts.incDec?"checked":""} onchange="opts.incDec=this.checked;render();openDrawer('sim',true)"><span><b>Zahrnout prosinec 1.–9. 12.</b> (290 h = +110 200 Kč)</span></label>
+      <label class="sim-item"><input type="checkbox" ${opts.dec15?"checked":""} ${opts.incDec?"":"disabled"} onchange="opts.dec15=this.checked;render()"><span><b>U prosince použít klíč +15 %</b> (334 h = +126 920 Kč)</span></label>
       <div style="padding:12px 0">
         <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><b>Další budoucí hodiny mimo rozpočet:</b><span>${opts.futHod} h</span></div>
         <input type="range" min="0" max="400" step="10" value="${opts.futHod}" style="width:100%" oninput="opts.futHod=+this.value;render();openDrawer('sim',true)">

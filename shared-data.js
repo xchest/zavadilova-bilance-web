@@ -1,4 +1,4 @@
-// Sdilena data a vypocty pro vsechny 3 navrhy (BD Zavadilova 22 — 8. 12. 2026)
+// Sdilena data a vypocty pro vsechny 3 navrhy (BD Zavadilova 22 — 10. 12. 2026, prosinec k 9. 12. 2026)
 window.ZAV = (function () {
   const DATA = {
     contract: 3026061.51,
@@ -14,8 +14,8 @@ window.ZAV = (function () {
     workMatCapped: 933683.98,
     workMatRaw: 975580.85,
     hzsRate: 380,
-    decHodBase: 160,
-    decHod15: 184,
+    decHodBase: 290,
+    decHod15: 334,
     zaloha: 300000.00,
     invoices: [
       { cislo: "Z920260001 / DD 20260003", typ: "Záloha (nezúčtována)", duzp: "01. 09. 2026", splat: "03. 09. 2026", castka: 300000.00, status: "advance", note: "Uhrazeno 1. 9. (KB č. 9)" },
@@ -84,7 +84,7 @@ window.ZAV = (function () {
       { n: 1, title: "Odečet materiálu ze 115 stavebních položek", impact: "934–976 tis.", text: "Rozpočet nemá rozpad práce/materiál. Model 4. 11. neobsahuje dopravu/prořez; u 8 položek je materiál dražší než smlouva (+41 897 Kč, hl. ŽB deska +23 899 Kč) a u desek Cetris (114,5 tis.) zbývá na práci jen 1 166 Kč." },
       { n: 2, title: "Kontejnery, ruční nakládka a přesun (524 h)", impact: "+199 120 Kč", text: "Odvoz a skládkovné (247 597 Kč) platí Unlimit přímo. Ověřit oproti rozpočtu, zda ruční vynášení nebylo v bouracích/odpadových položkách." },
       { n: 3, title: "Škrábání a otlučení stropů (hodiny vs. plocha)", impact: "−60 119 Kč", text: "Proti 121 h v listopadu (45 980 Kč) odečítáme 3 pol. škrábání (−31 796 Kč) a 5 pol. otlučení stropů (−28 323 Kč) → výsledkem je úspora −14 139 Kč. Dále 2 drobné bourací položky schodiště (3 800 Kč) k rozhodnutí." },
-      { n: 4, title: "Prosinec 1.–4. 12. 2026 (nevyfakturováno)", impact: "60,8–69,9 tis.", text: "Deník hlásí 160 h (překlady, vyzdívky, okna, 2 kontejnery). Oddělit vícepráce od zbývajících položek zdiva a rozhodnout o klíči +15 % (184 h = 69 920 Kč)." },
+      { n: 4, title: "Prosinec 1.–9. 12. 2026 (nevyfakturováno)", impact: "110,2–126,9 tis.", text: "Deník hlásí 290 h (8 prac. dnů: překlady, vyzdívky Ytong/Porotherm, bourání oken, kontejnery, zakrytí chodeb; při klíči +15 % 334 h = 126 920 Kč). Hodiny přímo nahrazují až 12 dosud nefakturovaných položek zdiva/překladů (29 767 Kč v BB, čistá práce 10 540 Kč) – po potvrzení rozsahu je neúčtovat podruhé výměrou." },
       { n: 5, title: "Materiál v soupisu č. 5 & reálné faktury Unlimitu", impact: "až 19 467 Kč", text: "V již vyfakturovaném soupisu č. 5 (59 tis.) odhaduje model 4. 11. materiál až 19 467 Kč (ověřit dle dodacích listů). U odpadů a nákupů Unlimitu doplnit skutečné faktury místo odhadu." }
     ]
   };
@@ -200,7 +200,7 @@ window.ZAV = (function () {
     }
     if (section === "hodiny") {
       return {
-        title: "Hodinové práce (1 107 h vyfakturováno + 160 h prosinec)",
+        title: "Hodinové práce (1 107 h vyfakturováno + 290 h prosinec)",
         body: `
           <h4 class="dr-h4">Rozdělení 1 107 vyfakturovaných hodin (08–11/2026)</h4>
           <table class="dr-tbl">
@@ -217,7 +217,7 @@ window.ZAV = (function () {
               ${DATA.months.map(m => { const c = r2(m.vv_kc + m.hzs_kc); return `<tr><td><b>${m.obdobi}</b></td><td class="num">${fmtKc(m.vv_kc)}</td><td class="num">${m.hzs_hod} h</td><td class="num">${(m.hzs_kc/c*100).toFixed(0)} %</td><td class="num"><b>${fmtKc(c)}</b></td></tr>`; }).join("")}
             </tbody>
           </table>
-          <p class="dr-note"><b>Prosinec 1.–4. 12. 2026 (mimo faktury):</b> 160 hlášených hodin = <b>60 800 Kč</b> (při klíči +15 % 184 h = 69 920 Kč). Čeká na potvrzení stavebního deníku.</p>`
+          <p class="dr-note"><b>Prosinec 1.–9. 12. 2026 (mimo faktury):</b> 290 hlášených hodin = <b>110 200 Kč</b> (při klíči +15 % 334 h = 126 920 Kč). Část hodin nahrazuje až 12 dosud nefakturovaných položek zdiva/překladů (29 767 Kč v BB) — čeká na potvrzení rozsahu a stavebního deníku.</p>`
       };
     }
     if (section === "profese") {
@@ -262,7 +262,7 @@ window.ZAV = (function () {
     }
     if (section === "faktury") {
       return {
-        title: "Doplňkový přehled: faktury k 8. 12. a záloha 300 tis.",
+        title: "Doplňkový přehled: faktury k 10. 12. a záloha 300 tis.",
         body: `
           <table class="dr-tbl">
             <thead><tr><th>Doklad</th><th>Obsah</th><th class="num">Bez DPH</th><th>Stav (KB do 31. 10.)</th></tr></thead>
